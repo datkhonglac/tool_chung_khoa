@@ -18,6 +18,10 @@ Mặc định mỗi danh mục nhận 100 triệu đồng tiền ảo, xét lạ
 
 Điểm định giá = 50 + 100 × (giá trị hợp lý / giá − 1), giới hạn 0–100. Điểm vĩ mô ngành quy từ −1…1 về 0…100 sau khi kiểm tra độ phủ. Bản kết hợp yêu cầu FA và TA, chia lại trọng số còn dùng được nếu thiếu định giá hoặc vĩ mô. Các chiến lược chủ động chọn theo thứ hạng từ 50 điểm. Mô hình có vĩ mô giảm một nửa tỷ trọng mục tiêu khi điểm vĩ mô chung dưới −0,25. Phiên thiếu tín hiệu của hơn một phần ba tập mã sẽ hoãn cơ cấu. Mã thiếu dữ liệu đang giữ được duy trì với tỷ trọng hiện có.
 
+### Tạo sổ vốn riêng trực tiếp trên GitHub
+
+Mở **Actions → Danh mục mô phỏng → Run workflow** trên nhánh mặc định. Nhập tên sổ như `thu-200tr` và vốn ảo `200000000` (đồng), sau đó chạy. Sổ mới bắt đầu ở phiên quan sát đầu tiên, tự cập nhật cùng các sổ khác sau mỗi lượt hằng ngày. Đọc bằng `/mophong adaptive thu-200tr` hoặc mở thư mục `books/thu-200tr` trên nhánh `paper-state`. Tên và vốn ảo sẽ xuất hiện trong repo công khai.
+
 ## Khớp lệnh và học qua từng phiên
 
 - Quyết định được lập sau phiên và đóng dấu giờ quan sát thực tế. Chỉ khớp ở mở cửa phiên kế tiếp nếu quyết định đã tồn tại trước giờ mở cửa. Bỏ lỡ phiên, thiếu giá, không có khối lượng hoặc chạm giới hạn giá bất lợi sẽ làm lệnh hết hiệu lực. Chi phí dùng phí hai chiều, thuế bán từ cấu hình backtest và trượt giá giả định. Sổ không vay tiền. Tiền bán chờ hai phiên quan sát. Lệnh theo lô, giới hạn theo thanh khoản bình quân đã biết khi ra quyết định. Chênh lệch tỷ trọng dưới 2 điểm phần trăm được giữ nguyên trừ khi thoát hết.

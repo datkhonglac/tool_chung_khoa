@@ -5,6 +5,15 @@ on:
     workflows: ["Khuyến nghị hằng ngày"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      book:
+        description: "Tên sổ vốn ảo mới (ví dụ thu-200tr). Để trống để cập nhật các sổ hiện có."
+        required: false
+        type: string
+      capital:
+        description: "Vốn ảo ban đầu (VND, ví dụ 200000000). Điền cùng tên sổ."
+        required: false
+        type: string
   push:
     paths: [".github/workflows/paper.yml"]
 
@@ -60,9 +69,17 @@ jobs:
             git worktree add --orphan -b paper-state paper-state
           fi
       - name: Cập nhật danh mục và lưu sổ
+        env:
+          PAPER_NAME: ${{ inputs.book }}
+          PAPER_CAPITAL: ${{ inputs.capital }}
         run: |
-          python -m vnsa.paper run --dir paper-state
+          python -m vnsa.paper.cloud
           git -C paper-state add sessions README.md
+          for dir in paper-state/books/*; do
+            if [ -d "$dir/sessions" ]; then
+              git -C paper-state add "books/$(basename "$dir")/sessions" "books/$(basename "$dir")/README.md"
+            fi
+          done
           if ! git -C paper-state diff --cached --quiet; then
             git -C paper-state -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Ghi phiên mô phỏng"
             git -C paper-state push origin HEAD:refs/heads/paper-state
