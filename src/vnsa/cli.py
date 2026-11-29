@@ -591,6 +591,8 @@ def _indicators(prices):
 
 
 def cmd_ta(args) -> int:
+    from vnsa.report.technical import method_lines
+    from vnsa.ta.methods import event_study, method_series
     from vnsa.ta.levels import support_resistance
     from vnsa.ta.score import ta_score
 
@@ -626,6 +628,14 @@ def cmd_ta(args) -> int:
              "dong_tien": "Dòng tiền (KL)"}
     print(f"\nĐiểm TA: {_num(s.total)}/100 — {s.rating}")
     print("  " + " · ".join(f"{names[g]} {_num(x)}" for g, x in s.groups.items()))
+    methods = method_series(ind)
+    for line in method_lines(ind, methods):
+        print(f"  {line}")
+    if getattr(args, "study", False):
+        print("Lợi suất từ mở cửa phiên sau đến đóng cửa kỳ hạn, trước phí; mẫu có thể chồng lấn.")
+        study = event_study(ind, methods)
+        print(study.to_string(index=False, na_rep="—",
+                              formatters={"TB": "{:+.2%}".format, "Tỷ lệ tăng": "{:.1%}".format}))
     return 0
 
 
@@ -1456,6 +1466,7 @@ def main(argv: list[str] | None = None) -> int:
 
     pta = sub.add_parser("ta", help="Chỉ báo kỹ thuật, hỗ trợ/kháng cự, điểm TA 0–100")
     pta.add_argument("symbol")
+    pta.add_argument("--study", action="store_true", help="Đối chiếu tín hiệu sau 5/10/20 phiên")
     pta.set_defaults(func=cmd_ta)
 
     ppl = sub.add_parser("plan", help="Kế hoạch mua: giá vào, cắt lỗ theo ATR, mục tiêu, khối lượng")

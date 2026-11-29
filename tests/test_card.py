@@ -47,6 +47,8 @@ def test_report_card_from_warehouse(warehouse):
     for title in ("ĐỊNH GIÁ", "ĐIỂM SỐ (0-100)", "CƠ BẢN", "KỸ THUẬT", "DỰ BÁO 20 PHIÊN",
                   "KẾ HOẠCH GIAO DỊCH", "Giá trị nội tại (P10 / P50 / P90)", "Tỷ trọng gợi ý"):
         assert title in text, title
+    for method in ("TSMOM 12M", "Elder Ray 13", "CMF20", "Tín hiệu mới trong phiên"):
+        assert method in text
     no_fin = format_card(analysis.report_card("DEMO_C"))               # chưa có BCTC
     assert "Chưa có BCTC" in no_fin and "DỰ BÁO 20 PHIÊN" in no_fin
 
