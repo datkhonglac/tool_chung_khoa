@@ -539,12 +539,36 @@ with tab_hist:
                          column_config={"as_of": st.column_config.DateColumn(format="DD/MM/YYYY")})
 
 
+@st.cache_resource
+def screening_lock():
+    from threading import Lock
+    return Lock()
+
+
 with tab_screen:
-    sc, sc_ind, sc_out = screen_run(stamp, str(path("warehouse")))
+    stage = st.selectbox("Phạm vi sàng lọc", ["Sàng lọc đủ 4 tầng", "Chỉ lọc thanh khoản"])
+    st.caption("Lượt đầy đủ đầu tiên có thể mất 1–3 giờ. Giữ trang mở để theo dõi tiến độ.")
+    if st.button("Chạy sàng lọc ngay", key="run_market_screen"):
+        lock = screening_lock()
+        if lock.acquire(blocking=False):
+            try:
+                from vnsa.screen.run import run as run_screen
+                progress = st.empty()
+                with st.spinner("Đang sàng lọc thị trường…"):
+                    run_screen(stage="pick" if stage == "Sàng lọc đủ 4 tầng" else "liquidity",
+                               log=lambda message: progress.caption(str(message)))
+                progress.empty()
+                screen_run.clear()
+                st.success("Đã hoàn tất. Kết quả hiển thị bên dưới.")
+            except Exception as exc:
+                st.error(f"Lượt sàng lọc chưa hoàn tất ({type(exc).__name__}): {exc}")
+            finally:
+                lock.release()
+        else:
+            st.info("Đang có một lượt sàng lọc trên máy chủ. Hãy tải lại trang sau khi hoàn tất.")
+    sc, sc_ind, sc_out = screen_run(_stamp(), str(path("warehouse")))
     if sc.empty:
-        st.info("Chưa có lượt sàng lọc toàn thị trường nào. Chạy `python -m vnsa.cli screen` "
-                "(lần đầu 1–3 giờ vì hạn mức vnstock) hoặc workflow **Sàng lọc thị trường** trên "
-                "GitHub Actions, rồi tải lại trang.")
+        st.info("Chọn phạm vi ở trên rồi bấm Chạy sàng lọc ngay để tạo lượt đầu tiên.")
     else:
         pct_cols = ["expected_return", "rs_6m", "eps_growth", "rs", "growth", "expected"]
 
