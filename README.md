@@ -665,3 +665,7 @@ trong `data/providers/`, không phải sửa phần còn lại.
 - Duyệt lại giả định định giá (`[valuation]`) và ngưỡng chấm điểm theo kinh nghiệm của bạn.
 - Thêm mã vào `[watchlist]`; backtest nhiều mã cùng lúc; cảnh báo tự động khi khuyến nghị đổi.
 - Kế hoạch chi tiết: `docs/KIEN_TRUC_NANG_CAP_V2.md`.
+
+## Danh mục mô phỏng song song
+
+Nhắn `/mophong` trên Telegram để xem NAV, tiền mặt, danh mục đề xuất, lý do chọn mã và đóng góp lãi/lỗ. Xem riêng từng chiến lược với `/mophong fa`, `ta`, `macro`, `blend`, `sector_cap` hoặc `equal` sau tên lệnh. [Báo cáo phiên gần nhất](../../tree/paper-state) · [Thiết kế và cách chạy](docs/danh_muc_mo_phong.md).

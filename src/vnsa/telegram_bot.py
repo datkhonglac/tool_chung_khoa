@@ -43,6 +43,7 @@ HELP = (
     "• Nhắn mã cổ phiếu, ví dụ: FPT  hoặc  fpt hpg dgc (tối đa 3 mã/tin) → thẻ báo cáo như lệnh analyze\n"
     "• /canhbao — theo dõi trong phiên (cắt lỗ, vùng mua, mục tiêu)\n"
     "• /danhmuc — danh mục đang giữ (cần sổ lệnh)\n"
+    "• /mophong — danh mục vốn ảo, lý do cơ cấu và lãi/lỗ\n"
     "• /nhatky — nhật ký giao dịch: lợi suất, thắng/thua, điểm kỷ luật\n"
     "• /sangloc — nhóm ngành và mã tiềm năng của lượt sàng lọc toàn thị trường gần nhất\n"
     "• /sangloc moi — chạy lượt sàng lọc mới (1–3 giờ), xong bot tự gửi kết quả\n"
@@ -193,7 +194,14 @@ def _screen_cmd(*args: str) -> str:
     return screen_text()
 
 
+def _paper_cmd(*args):
+    from vnsa.paper.telegram import latest
+
+    return latest(*args)
+
+
 COMMANDS = {
+    "/mophong": _paper_cmd,
     "/start": lambda *a: HELP, "/help": lambda *a: HELP,
     "/canhbao": lambda *a: _monitor_text(), "/monitor": lambda *a: _monitor_text(),
     "/danhmuc": lambda *a: _cli_text("portfolio"), "/portfolio": lambda *a: _cli_text("portfolio"),

@@ -454,3 +454,14 @@ sell_tax = 0.001            # thuế bán 0,1%
 bear_entry_extra = 10       # VNINDEX "giảm": cần điểm TA cao thêm 10
 bear_position = 0.5         # VNINDEX "giảm": chỉ dùng 50% vốn của mã
 min_position = 0.1          # thanh khoản chỉ cho dùng dưới 10% vốn của mã thì bỏ lệnh
+
+[paper]
+# Mỗi sổ mô phỏng khóa bộ tham số khi tạo phiên đầu tiên.
+capital = 100000000
+interval = 5
+max_drawdown = 0.15
+max_stock = 0.20
+max_sector = 0.35
+max_names = 5
+slip = 0.001
+participation = 0.01

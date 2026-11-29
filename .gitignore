@@ -23,3 +23,5 @@ data/*.duckdb.wal
 
 # lịch sử xuất ra để đẩy lên nhánh signals (lệnh history export)
 history/
+data/paper/
+data/paper-demo/
