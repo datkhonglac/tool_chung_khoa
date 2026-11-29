@@ -94,6 +94,30 @@ def fmt_num(x, d: int = 0) -> str:
 
 
 st.title("📈 VN Stock Analyzer")
+# Trang mô phỏng có thể mở ngay cả khi kho DuckDB chưa được khởi tạo.
+if st.sidebar.radio("Không gian làm việc", ["Phân tích cổ phiếu", "Danh mục mô phỏng"],
+                    index=0 if path("warehouse").is_file() else 1) == "Danh mục mô phỏng":
+    import re
+    from urllib.error import URLError
+    from urllib.request import urlopen
+
+    @st.cache_data(ttl=300, show_spinner=False)
+    def paper_report(book):
+        folder = f"books/{book}/" if book else ""
+        url = f"https://raw.githubusercontent.com/datkhonglac/tool_chung_khoa/paper-state/{folder}README.md"
+        with urlopen(url, timeout=15) as response:
+            return response.read().decode("utf-8")
+
+    book = st.text_input("Tên sổ vốn ảo (để trống để xem sổ mặc định)").strip()
+    if book and not re.fullmatch(r"[a-z][a-z0-9-]{0,31}", book):
+        st.warning("Tên sổ cần bắt đầu bằng chữ thường và chỉ dùng chữ, số hoặc dấu gạch ngang.")
+    else:
+        try:
+            st.markdown(paper_report(book))
+        except (URLError, TimeoutError):
+            st.warning("Chưa tải được sổ này. Kiểm tra tên sổ hoặc thử lại sau.")
+    st.stop()
+
 with st.sidebar:
     with st.form("auto_fetch", clear_on_submit=True):
         new = st.text_input("Mã bất kỳ (HOSE/HNX/UPCoM)", placeholder="VD: SHS, VCB, ACV")
@@ -113,11 +137,14 @@ with st.sidebar:
 
 stamp = _stamp()
 if not stamp:
-    st.error("Chưa có kho dữ liệu. Chạy `python -m vnsa.cli fetch` và `python -m vnsa.cli "
+    st.info("Nhập mã (ví dụ FPT) ở thanh bên rồi bấm Lấy dữ liệu & phân tích để khởi tạo kho.  Chạy `python -m vnsa.cli fetch` và `python -m vnsa.cli "
              "fetch-bctc` (hoặc `python -m vnsa.cli load --sample` để thử) rồi tải lại trang.")
     st.stop()
 
 available = analysis.symbols()
+if not available:
+    st.info("Nhập mã tại thanh bên để tải dữ liệu đầu tiên.")
+    st.stop()
 watch = [s for s in settings()["watchlist"]["symbols"] if s in available] or available
 with st.sidebar:
     st.header("Chọn mã")
