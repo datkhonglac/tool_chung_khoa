@@ -9,24 +9,29 @@ Cài:   pip install -e ".[dashboard]"
 
 from __future__ import annotations
 
+from datetime import datetime
+from time import monotonic
+
 import pandas as pd
 import streamlit as st
 
 from vnsa import analysis, market
 from vnsa.config import path, settings
+from vnsa.data import autofetch
+from vnsa.data.store import Store
 from vnsa.report import charts
 
 st.set_page_config(page_title="VN Stock Analyzer", page_icon="📈", layout="wide")
 
 
-def _stamp() -> float:
+def _stamp() -> int:
     """Thời điểm sửa kho: đổi khi nạp dữ liệu mới, dùng làm khoá bộ nhớ đệm."""
     p = path("warehouse")
-    return p.stat().st_mtime if p.exists() else 0.0
+    return p.stat().st_mtime_ns if p.exists() else 0
 
 
-@st.cache_data(show_spinner=False)
-def recommendations(symbols: tuple[str, ...], _stamp: float):
+@st.cache_data(show_spinner=False, max_entries=64)
+def recommendations(symbols: tuple[str, ...], stamp: int, warehouse: str):
     rows, errors = [], []
     for sym in symbols:
         try:
@@ -45,8 +50,8 @@ def recommendations(symbols: tuple[str, ...], _stamp: float):
     return pd.DataFrame(rows), errors
 
 
-@st.cache_data(show_spinner=False)
-def report_text(symbol: str, _stamp: float) -> str:
+@st.cache_data(show_spinner=False, max_entries=128)
+def report_text(symbol: str, stamp: int, warehouse: str, analysis_day: str) -> str:
     from vnsa.report.card import build_card, format_card
 
     return format_card(build_card(analysis.assess(symbol)))
@@ -80,8 +85,8 @@ def screen_run(stamp: float, warehouse: str):
     return t, ind, (outside_picks(t) if not t.empty else t)
 
 
-@st.cache_data(show_spinner=False)
-def load(symbol: str, _stamp: float):
+@st.cache_data(show_spinner=False, max_entries=64)
+def load(symbol: str, stamp: int, warehouse: str):
     return analysis.load(symbol, need_fin=False)
 
 
@@ -154,8 +159,7 @@ with st.sidebar:
     prof = market.profile(symbol)
     st.caption(" · ".join(x for x in (prof["name"], prof["exchange"] if prof["known"] else None,
                                       prof["industry"]) if x))
-    st.caption(f"Kho: {len(available)} mã. Mã trong kho cập nhật khi nhập lại ở ô phía trên "
-               "hoặc chạy lệnh fetch.")
+    st.caption(f"Kho có {len(available)} mã.")
     st.caption("Kết quả là sàng lọc theo quy tắc trong config/settings.toml, "
                "không phải lời khuyên đầu tư.")
 
@@ -166,14 +170,44 @@ with st.sidebar:
 
 with tab_all:
     st.subheader(f"Báo cáo nhanh {symbol}")
+    now = datetime.now(autofetch.VN_TZ)
+    close_hour = settings()["auto"]["market_close_hour"]
+    target = autofetch.last_session(now, close_hour)
+    warehouse = str(path("warehouse"))
+    with Store(warehouse) as store:
+        price_day = store.last_price_date(symbol)
+    retry = st.button("Cập nhật giá", key="refresh_close",
+                      help=f"Kiểm tra giá đóng cửa của {symbol}")
+    attempts = st.session_state.setdefault("price_attempts", {})
+    key = (warehouse, symbol, target.date())
+    stale = price_day is None or price_day < target
+    if go and new.strip().upper() == symbol:
+        attempts[key] = (monotonic(), "")
+    previous, detail = attempts.get(key, (None, ""))
+    if stale and (retry or previous is None or monotonic() - previous >= 300):
+        with st.spinner(f"Đang kiểm tra giá đóng cửa của {symbol}..."):
+            result = autofetch.refresh_close(symbol)
+        detail = result.detail
+        attempts[key] = (monotonic(), detail)
+        with Store(warehouse) as store:
+            price_day = store.last_price_date(symbol)
+    if price_day is None or price_day < target:
+        available_day = price_day.strftime("%d/%m/%Y") if price_day is not None else "—"
+        st.warning(f"{symbol} chưa có giá đóng cửa phiên {target:%d/%m/%Y} trong kho. "
+                   f"Phiên gần nhất có dữ liệu là {available_day}.")
+        if detail:
+            st.caption(detail)
+    elif now.weekday() < 5 and now.hour < close_hour:
+        st.caption(f"Giá đóng cửa phiên hôm nay được kiểm tra từ {close_hour}h giờ Việt Nam.")
+    stamp = _stamp()
     try:
         with st.spinner("Đang phân tích..."):
-            st.code(report_text(symbol, stamp), language=None)
+            st.code(report_text(symbol, stamp, warehouse, now.date().isoformat()), language=None)
     except (analysis.DataMissing, ValueError) as e:
         st.warning(str(e))
     st.subheader("Khuyến nghị danh sách theo dõi")
     with st.spinner("Đang tính..."):
-        table, errors = recommendations(tuple(watch), stamp)
+        table, errors = recommendations(tuple(watch), stamp, warehouse)
     if len(table):
         st.dataframe(
             table, hide_index=True, width="stretch",
@@ -191,7 +225,7 @@ with tab_all:
         st.warning(e)
 
 try:
-    data = load(symbol, stamp)
+    data = load(symbol, stamp, warehouse)
 except analysis.DataMissing as e:
     st.error(str(e))
     st.stop()

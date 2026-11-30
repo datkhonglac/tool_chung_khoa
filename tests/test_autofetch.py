@@ -468,3 +468,59 @@ def test_trading_status_blocks_buying(empty_db):
     old = {"trading_status": "TRADING_RESTRICTION_ACTIVATED", "security_status": "N",
            "trading_date": None, "loaded_at": pd.Timestamp("2026-01-01")}
     assert apply_status(NewsCheck(pd.DataFrame()), old).blocked == ""      # trạng thái quá cũ
+
+
+def test_late_primary_uses_verified_closed_sessions(empty_db):
+    # Dùng hai nến mẫu để tái hiện thứ Sáu 27 và thứ Hai 30.
+    friday, monday = pd.Timestamp("2026-11-27"), pd.Timestamp("2026-11-30")
+    cafef = FakeCafeF()
+    bars = cafef.data["DEMO_A"].tail(2).copy().assign(date=[friday, monday])
+    cafef.data["DEMO_A"] = bars.iloc[:1]
+    now = datetime(2026, 11, 30, 14, 59, tzinfo=VN_TZ)
+    up = Updater(cafef, FakeVnstock(), AUTO, now=lambda: now)
+    calls = []
+
+    def backup(sym, start, end):
+        calls.append((sym, start, end))
+        return bars.copy()
+
+    up.recent_closes = backup
+    with Store(empty_db) as store:
+        store.write_prices(bars.iloc[:1], "cafef")
+        up._stock_prices(store, "DEMO_A", False)
+        assert not calls and store.last_price_date("DEMO_A") == friday
+
+        now = now.replace(hour=15)
+        bad = bars.copy()
+        bad.loc[bad["date"] == friday, "close"] *= 0.9
+        up.recent_closes = lambda *args: bad
+        assert up._stock_prices(store, "DEMO_A", False).status == "error"
+        assert store.last_price_date("DEMO_A") == friday
+
+        up.recent_closes = backup
+        assert up._stock_prices(store, "DEMO_A", False).status == "ok"
+        assert store.prices("DEMO_A")["date"].tolist() == [friday, monday]
+        assert store.price_source("DEMO_A") == "vndirect"
+        up._stock_prices(store, "DEMO_A", False)
+        assert len(calls) == 1
+
+        # Tải lại lịch sử từ nguồn vẫn chỉ có đến thứ Sáu phải giữ được phiên thứ Hai.
+        up._stock_prices(store, "DEMO_A", True)
+        assert store.last_price_date("DEMO_A") == monday
+
+
+def test_vndirect_units_and_raw_close(monkeypatch):
+    from io import BytesIO
+    import json
+
+    from vnsa.data.providers import vndirect
+
+    row = {"code": "HDC", "date": "2026-11-27", "open": 11.2, "high": 11.5, "low": 11.1,
+           "close": 11.15, "adClose": 10.0, "nmVolume": 1200}
+    monkeypatch.setattr(vndirect, "urlopen", lambda *a, **kw:
+                        BytesIO(json.dumps({"data": [row]}).encode()))
+    df = vndirect.recent_closes("HDC", date(2026, 11, 27), date(2026, 11, 30))
+    assert df.loc[0, ["close", "close_raw", "volume"]].tolist() == [10_000, 11_150, 1200]
+    row["adClose"] = None
+    with pytest.raises(ValueError):
+        vndirect.recent_closes("HDC", date(2026, 11, 27), date(2026, 11, 30))

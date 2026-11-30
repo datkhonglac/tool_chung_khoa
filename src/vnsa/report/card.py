@@ -530,7 +530,7 @@ def format_card(c: Card) -> str:
     lines = [
         (f"{c.symbol} — Xếp hạng: {c.action} · Thời điểm: {c.timing} · Độ tin cậy: "
          f"{c.confidence} · Khung: trung hạn"),
-        (f"Ngày phân tích: {c.analysis_date} · Giá hiện tại: {vn_num(c.price)}đ (phiên {c.price_date})"
+        (f"Ngày phân tích: {c.analysis_date} · Giá đóng cửa: {vn_num(c.price)}đ (phiên {c.price_date})"
          + (f" · Số liệu tài chính: {c.basis}" if c.basis else "")),
         "",
         "ĐỊNH GIÁ",

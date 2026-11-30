@@ -99,7 +99,7 @@ class Updater:
 
     def __init__(self, price_provider=None, vnstock_provider=None, cfg: dict | None = None,
                  now: Callable[[], datetime] | None = None, log: Callable[[str], None] | None = None,
-                 macro_provider=None):
+                 macro_provider=None, recent_closes=None):
         from vnsa.data.providers.cafef_provider import CafeFProvider
         from vnsa.data.providers.vnstock_provider import VnstockProvider
 
@@ -111,6 +111,7 @@ class Updater:
         self._listing_step: Step | None = None     # mỗi lượt chỉ kiểm tra danh sách một lần
         self._index_step: Step | None = None
         self._macro_step: Step | None = None       # số vĩ mô dùng chung mọi mã: kiểm tra một lần
+        self.recent_closes = recent_closes
         self.macro_provider = macro_provider
         self._prefetched: dict = {}                # (mã, từ, đến) -> (giá, ngày sửa) | lỗi
         self._prefer_cafef = False                 # tải hàng loạt: luôn thử CafeF trước
@@ -181,6 +182,9 @@ class Updater:
         except Exception as e:  # noqa: BLE001
             have = f"; dùng dữ liệu cũ đến {_fmt(last)}" if last is not None else ""
             return Step(label, "error", f"{e}{have}")
+        if last is not None and df["date"].iloc[-1] < last:
+            return Step(label, "skip", f"nguồn mới đến {_fmt(df['date'].iloc[-1])}, "
+                        f"giữ kho đến {_fmt(last)}")
         errors = [i for i in validate_prices(df, band=band) if i.level == "LOI"]
         if errors:
             return Step(label, "error", "dữ liệu tải về có lỗi, không nạp: "
@@ -196,6 +200,42 @@ class Updater:
             note += f" — nguồn {self._used.name}" + (f" (CafeF: {self._fallback_reason})"
                                                      if self._fallback_reason else "")
         return Step(label, "ok", note)
+
+    def _stock_prices(self, store: Store, sym: str, full: bool) -> Step:
+        """Thử bổ sung phiên đã đóng từ VNDIRECT khi nguồn lịch sử chưa có giá mới."""
+        step = self._prices(store, sym, "giá", full)
+        if self.recent_closes is None or sym == self.index:
+            return step
+        target = last_session(self.now(), self.cfg["market_close_hour"])
+        last = store.last_price_date(sym)
+        if last is None or last >= target:
+            return step
+
+        start = last - timedelta(days=self.cfg["overlap_days"])
+        if (target - start).days >= 90:
+            return step  # Lịch sử dài do nguồn chính nạp và kiểm tra điều chỉnh.
+        try:
+            recent = self.recent_closes(sym, start.date(), target.date())
+            if recent.empty or recent["date"].max() <= last:
+                return Step("giá", step.status, f"{step.detail} · VNDIRECT chưa có phiên mới hơn")
+            # Chỉ ghép phần mới khi phiên liền trước và giá điều chỉnh các ngày trùng nhau khớp.
+            old = store.prices(sym, start=start.date().isoformat())
+            last = old["date"].max()  # Lượt khác có thể vừa cập nhật trong lúc chờ VNDIRECT.
+            if last >= recent["date"].max():
+                return Step("giá", "skip", f"kho đã có phiên {_fmt(last)}")
+            both = old.merge(recent, on="date", suffixes=("_old", ""))
+            aligned = (both["close"] - both["close_old"]).abs().le(1).all()
+            if not both["date"].eq(last).any() or not aligned:
+                raise ValueError("giá điều chỉnh các phiên đối chiếu khác với kho")
+            new = recent[recent["date"].between(last, target, inclusive="right")]
+            errors = [str(i) for i in validate_prices(new) if i.level == "LOI"]
+            if errors:
+                raise ValueError(", ".join(errors))
+            store.upsert_prices(new, source="vndirect")
+            self._save_csv(store, sym)
+        except Exception as e:  # Lỗi nguồn dự phòng vẫn cho phép xem báo cáo phiên đã có.
+            return Step("giá", "error", f"{step.detail} · VNDIRECT: {e}")
+        return Step("giá", "ok", f"thêm {len(new)} phiên từ VNDIRECT, đến {_fmt(new['date'].max())}")
 
     def _full_start(self, store: Store, sym: str, today) -> date:
         """Ngày bắt đầu khi tải toàn bộ: `years` năm, hoặc sớm hơn nếu kho đã có lịch sử dài hơn
@@ -534,7 +574,7 @@ class Updater:
             elif prof:
                 rep.steps.append(Step("thông tin", "ok", " · ".join(
                     str(x) for x in (prof["name"], prof["exchange"], prof["industry"]) if x)))
-            rep.steps.append(self._prices(store, sym, "giá", full or self._short(store, sym)))
+            rep.steps.append(self._stock_prices(store, sym, full or self._short(store, sym)))
             if sym != self.index:
                 if self._index_step is None:
                     self._index_step = self._prices(store, self.index, self.index,
@@ -617,4 +657,15 @@ def _batched(symbols: list[str], size: int = 25):
 
 def ensure(symbol: str, refresh: bool = False, full: bool = False,
            log: Callable[[str], None] | None = None) -> UpdateReport:
-    return Updater(log=log).ensure(symbol, refresh, full)
+    from vnsa.data.providers.vndirect import recent_closes
+
+    return Updater(log=log, recent_closes=recent_closes).ensure(symbol, refresh, full)
+
+
+def refresh_close(symbol: str) -> Step:
+    """Cập nhật riêng giá của mã đang xem trên dashboard."""
+    from vnsa.data.providers.vndirect import recent_closes
+
+    updater = Updater(recent_closes=recent_closes)
+    with Store.lazy(path("warehouse")) as store:
+        return updater._stock_prices(store, symbol, full=False)

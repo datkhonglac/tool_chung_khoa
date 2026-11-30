@@ -8,11 +8,18 @@ from streamlit.testing.v1 import AppTest
 APP = str(Path(__file__).resolve().parents[1] / "dashboard" / "app.py")
 
 
+@pytest.fixture(autouse=True)
+def offline_close_refresh(monkeypatch):
+    from vnsa.data import autofetch
+
+    monkeypatch.setattr(autofetch, "refresh_close", lambda sym: autofetch.Step("giá", "skip", ""))
+
+
 def test_dashboard_renders_all_tabs_without_errors(warehouse):
     at = AppTest.from_file(APP, default_timeout=120).run()
     assert not at.exception, at.exception
     assert len(at.tabs) == 10
-    assert at.selectbox[0].options == ["DEMO_A", "DEMO_B", "DEMO_C"]
+    assert at.selectbox(key="symbol").options == ["DEMO_A", "DEMO_B", "DEMO_C"]
     labels = " | ".join(m.label for m in at.metric)
     for label in ("Điểm TA", "Điểm FA", "Giá trị DCF/cp", "Lợi nhuận/năm", "VaR 95% 1 ngày"):
         assert label in labels
@@ -20,15 +27,19 @@ def test_dashboard_renders_all_tabs_without_errors(warehouse):
 
 def test_dashboard_symbol_without_statements(warehouse):
     at = AppTest.from_file(APP, default_timeout=120).run()
-    at.selectbox[0].select("DEMO_B").run()
+    at.selectbox(key="symbol").select("DEMO_B").run()
     assert not at.exception, at.exception
     assert any("fetch-bctc DEMO_B" in i.value for i in at.info)
 
 
 def test_dashboard_without_warehouse(tmp_path, monkeypatch):
+    from io import BytesIO
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: BytesIO(b""))
     monkeypatch.setenv("VNSA_WAREHOUSE", str(tmp_path / "none.duckdb"))
     at = AppTest.from_file(APP, default_timeout=60).run()
-    assert at.error and "fetch" in at.error[0].value
+    at.sidebar.radio[0].set_value("Phân tích cổ phiếu").run()
+    assert any("Lấy dữ liệu & phân tích" in message.value for message in at.info)
 
 
 def test_dashboard_fetches_any_symbol_from_sidebar(warehouse, monkeypatch):
@@ -39,11 +50,11 @@ def test_dashboard_fetches_any_symbol_from_sidebar(warehouse, monkeypatch):
     monkeypatch.setattr(analysis, "update", lambda sym, *a, **k: calls.append(sym) or
                         UpdateReport(sym, [Step("giá", "ok", "thêm 1 phiên")], has_prices=True))
     at = AppTest.from_file(APP, default_timeout=120).run()
-    at.text_input[0].input("demo_c")               # ô trong form: gửi cùng lúc bấm nút
-    at.button[0].click().run()
+    at.sidebar.text_input[0].input("demo_c")               # ô trong form: gửi cùng lúc bấm nút
+    at.sidebar.button[0].click().run()
     assert not at.exception, at.exception
     assert calls == ["DEMO_C"]
-    assert at.selectbox[0].value == "DEMO_C"
+    assert at.selectbox(key="symbol").value == "DEMO_C"
     assert any("DEMO_C: đã sẵn sàng" in s.value for s in at.success)
 
 
@@ -58,7 +69,7 @@ def test_dashboard_bank_uses_residual_income(warehouse):
                                             "model": ["bank"]}), "test")
         store.write_fundamentals(_fundamentals("DEMO_B"), "test")
     at = AppTest.from_file(APP, default_timeout=120).run()
-    at.selectbox[0].select("DEMO_B").run()
+    at.selectbox(key="symbol").select("DEMO_B").run()
     assert not at.exception, at.exception
     assert any("ngân hàng" in i.value for i in at.info)            # tab Tài chính
     labels = " | ".join(m.label for m in at.metric)
@@ -157,3 +168,32 @@ def test_dashboard_portfolio_tab(warehouse):
     assert not at.exception, at.exception
     labels = " | ".join(m.label for m in at.metric)
     assert "Giá trị đang giữ" in labels and "Lãi/lỗ đã chốt" in labels
+
+
+def test_dashboard_refreshes_stale_report_and_retries(warehouse, monkeypatch):
+    import pandas as pd
+    from vnsa.data import autofetch
+    from vnsa.data.store import Store
+
+    target = pd.Timestamp("2026-11-30")
+    monkeypatch.setattr(autofetch, "last_session", lambda *args: target)
+    calls = []
+
+    def refresh(sym):
+        calls.append(sym)
+        if len(calls) == 2:
+            with Store(warehouse) as store:
+                row = store.prices(sym).tail(1).assign(date=target)
+                store.upsert_prices(row, "vndirect")
+        return autofetch.Step("giá", "ok", "Đã kiểm tra nguồn giá")
+
+    monkeypatch.setattr(autofetch, "refresh_close", refresh)
+    at = AppTest.from_file(APP, default_timeout=120).run()
+    assert calls == ["DEMO_A"] and any("30/11/2026" in w.value for w in at.warning)
+    at.run()
+    assert len(calls) == 1
+    at.button(key="refresh_close").click().run()
+    assert not at.exception, at.exception
+    assert calls == ["DEMO_A", "DEMO_A"]
+    assert any("(phiên 30/11/2026)" in c.value for c in at.code)
+    assert any(m.label == "Giá đóng cửa 30/11/2026" for m in at.metric)
