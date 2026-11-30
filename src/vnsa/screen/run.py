@@ -63,7 +63,8 @@ def _progress(log: Callable[[str], None] | None, every: int = 100):
 
 def liquidity(update: bool = True, exchanges: list[str] | None = None, limit: int | None = None,
               updater=None, log: Callable[[str], None] | None = print,
-              save_result: bool = True) -> ScreenResult:
+              save_result: bool = True,
+              progress: Callable[[str, int, int], None] | None = None) -> ScreenResult:
     """Tầng 0–1: vũ trụ → tải giá 1 năm (mã chưa có) hoặc phần mới → lọc thanh khoản."""
     from vnsa.analysis import macro_mapping
 
@@ -103,8 +104,12 @@ def liquidity(update: bool = True, exchanges: list[str] | None = None, limit: in
     if update:
         if log:
             log(f"Tầng 1: tải giá {len(uni)} mã ({cfg.get('workers', 4)} luồng)")
+        batch = {}
+        if progress:
+            progress("quick_download", 0, 0)
+            batch["batch_progress"] = lambda part, done, n: progress(f"quick_{part}", done, n)
         steps = updater.quick_prices(uni["symbol"].tolist(), cfg.get("liquidity_years", 1),
-                                     progress=_progress(log), workers=cfg.get("workers", 4))
+                                     progress=_progress(log), workers=cfg.get("workers", 4), **batch)
         res_fetch = Counter(s.status for s in steps.values())
         errors = [f"{sym}: {s.detail}" for sym, s in steps.items() if s.status == "error"]
         fallbacks = dict(updater.fallbacks)
@@ -121,23 +126,30 @@ def liquidity(update: bool = True, exchanges: list[str] | None = None, limit: in
     idx_close = (pd.Series(idx["close"].to_numpy(float), index=idx["date"])
                  if idx is not None else None)
     rows = []
-    for c in uni.itertuples(index=False):
+    if progress:
+        progress("liquidity", 0, len(uni))
+    for i, c in enumerate(uni.itertuples(index=False), 1):
         st = price_stats(groups.get(c.symbol), idx_close, as_of)
         reason = liquidity_check(st, cfg, as_of)
         rows.append({"as_of": as_of, "symbol": c.symbol, "exchange": c.exchange,
                      "industry": c.industry, "group_name": c.group_name, "model": c.model,
                      "stage": 0 if reason else 1, "reason": reason, **st})
+        if progress:
+            progress("liquidity", i, len(uni))
     table = pd.DataFrame(rows).reindex(columns=SCREEN_COLUMNS)
     res = ScreenResult(pd.Timestamp(as_of), table, res_fetch, errors, listing,
                        fallbacks=fallbacks)
     if save_result:
+        if progress:
+            progress("save", 0, 0)
         res.csv = save(res)
     return res
 
 
 def run(stage: str = "pick", update: bool = True, exchanges: list[str] | None = None,
         limit: int | None = None, updater=None, log: Callable[[str], None] | None = print,
-        deep_minutes: float | None = None) -> ScreenResult:
+        deep_minutes: float | None = None,
+        progress: Callable[[str, int, int], None] | None = None) -> ScreenResult:
     """Chạy sàng lọc đến tầng `stage`: "liquidity" (tầng 1) | "industry" (tầng 2–3: phân tích từng
     mã qua lọc rồi chấm nhóm ngành) | "pick" (tầng 4: chọn mã trong các nhóm dẫn đầu)."""
     from vnsa import analysis
@@ -147,7 +159,8 @@ def run(stage: str = "pick", update: bool = True, exchanges: list[str] | None = 
 
     if stage not in STAGES:
         raise ValueError(f"tầng không hợp lệ: {stage} (chọn {', '.join(STAGES)})")
-    res = liquidity(update, exchanges, limit, updater, log, save_result=stage == "liquidity")
+    res = liquidity(update, exchanges, limit, updater, log, save_result=stage == "liquidity",
+                    progress=progress)
     res.stage = stage
     if stage == "liquidity":
         return res
@@ -161,8 +174,10 @@ def run(stage: str = "pick", update: bool = True, exchanges: list[str] | None = 
                 f"{len(passed)} mã (thanh khoản cao trước"
                 + (f", tối đa {minutes:.0f} phút)" if minutes else ")"))
         res.deep_fetch_errors = deep.fetch_all(passed, updater, log, minutes,
-                                               workers=cfg.get("workers", 4))
-    rows, errors = deep.assess_all(passed, log)
+                                               workers=cfg.get("workers", 4), progress=progress)
+    rows, errors = deep.assess_all(passed, log, progress=progress)
+    if progress:
+        progress("industry", 0, 0)
     try:
         res.regime = str(analysis.market_regime())
     except Exception:  # noqa: BLE001 - thiếu chỉ số chỉ mất dòng bối cảnh
@@ -191,10 +206,14 @@ def run(stage: str = "pick", update: bool = True, exchanges: list[str] | None = 
     if stage == "pick":
         from vnsa.screen.pick import pick
 
+        if progress:
+            progress("pick", 0, 0)
         t, outside = pick(t, cfg)
         res.outside = outside.reset_index()          # pick() giữ mã ở chỉ mục
     res.table = t.reset_index().reindex(columns=SCREEN_COLUMNS)
     res.industry = ind.reindex(columns=INDUSTRY_COLUMNS) if not ind.empty else ind
+    if progress:
+        progress("save", 0, 0)
     res.csv = save(res)
     return res
 

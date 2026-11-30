@@ -460,7 +460,8 @@ class Updater:
         finally:
             self.now = clock
 
-    def long_prices(self, symbols: list[str], years: int, workers: int = 1) -> list[Step]:
+    def long_prices(self, symbols: list[str], years: int, workers: int = 1,
+                    batch_progress: Callable[[str, int, int], None] | None = None) -> list[Step]:
         """Chỉ tải GIÁ (kèm VNINDEX và danh sách sàn để biết biên độ) đủ `years` năm cho kiểm định
         nhiều mã (lệnh study-timing, study-screen); mã đã có đủ thì chỉ tải phần mới. `workers` > 1:
         tải CafeF song song trước."""
@@ -474,9 +475,14 @@ class Updater:
                 steps.append(self._listing(lazy, False))
                 todo = [*symbols, self.index]
                 if workers > 1:
-                    self._prefetch(lazy, todo, workers, full_if_short=True)
-                for store, sym in _batched(todo):
+                    self._prefetch(lazy, todo, workers, full_if_short=True,
+                                   progress=batch_progress)
+                if batch_progress:
+                    batch_progress("store", 0, len(todo))
+                for i, (store, sym) in enumerate(_batched(todo), 1):
                     steps.append(self._prices(store, sym, sym, full=self._short(store, sym)))
+                    if batch_progress:
+                        batch_progress("store", i, len(todo))
         finally:
             self.cfg = {**self.cfg, "years": cfg_years}
             self._prefetched.clear()
@@ -489,12 +495,13 @@ class Updater:
             return self._listing(store, refresh)
 
     def _prefetch(self, store: Store, symbols: list[str], workers: int,
-                  full_if_short: bool = False) -> None:
+                  full_if_short: bool = False,
+                  progress: Callable[[str, int, int], None] | None = None) -> None:
         """Tải trước giá CafeF của nhiều mã bằng `workers` luồng (chỉ phần gọi mạng; ghi kho vẫn
         tuần tự trong _prices). Cùng khoảng ngày _prices sẽ hỏi: mã chưa có -> _full_start, mã đã
         có -> từ phiên cuối − overlap_days. Mã lần trước lấy từ vnstock thì để _prices tự gọi."""
         import copy
-        from concurrent.futures import ThreadPoolExecutor
+        from concurrent.futures import ThreadPoolExecutor, as_completed
 
         end_ts = last_session(self.now(), self.cfg["market_close_hour"])
         today = self.now().date()
@@ -524,13 +531,20 @@ class Updater:
                     time.sleep(self.prefetch_backoff * (attempt + 1))
             return job, err
 
+        if progress:
+            progress("download", 0, len(jobs))
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            for (sym, start, end), res in pool.map(fetch, jobs):
+            futures = [pool.submit(fetch, job) for job in jobs]
+            for i, future in enumerate(as_completed(futures), 1):
+                (sym, start, end), res = future.result()
                 self._prefetched[(sym, str(start), str(end))] = res
+                if progress:
+                    progress("download", i, len(jobs))
 
     def quick_prices(self, symbols: list[str], years: int = 1,
                      progress: Callable[[int, int, str, Step], None] | None = None,
-                     workers: int = 1) -> dict[str, Step]:
+                     workers: int = 1,
+                     batch_progress: Callable[[str, int, int], None] | None = None) -> dict[str, Step]:
         """Chỉ tải GIÁ cho nhiều mã (sàng lọc toàn thị trường, screen/): mã chưa có giá tải `years`
         năm (1 lần gọi CafeF), mã đã có chỉ tải phần mới. Không tải BCTC/hồ sơ — phần đó để
         ensure() làm cho các mã qua lọc (ensure tự bổ sung đủ `[auto] years` năm giá).
@@ -546,11 +560,15 @@ class Updater:
                 lazy = Store.lazy(path("warehouse"))
                 self._listing(lazy, False)
                 if workers > 1:
-                    self._prefetch(lazy, todo, workers)
+                    self._prefetch(lazy, todo, workers, progress=batch_progress)
+                if batch_progress:
+                    batch_progress("store", 0, len(todo))
                 for i, (store, sym) in enumerate(_batched(todo), 1):
                     out[sym] = self._prices(store, sym, sym, full=False)
                     if progress:
                         progress(i, len(todo), sym, out[sym])
+                    if batch_progress:
+                        batch_progress("store", i, len(todo))
         finally:
             self.cfg = {**self.cfg, "years": cfg_years}
             self._prefetched.clear()

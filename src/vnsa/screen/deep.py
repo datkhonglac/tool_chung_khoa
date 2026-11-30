@@ -93,7 +93,8 @@ def _ticker(log: Callable[[str], None] | None, what: str, n: int, every: int = 2
 
 
 def fetch_all(symbols: list[str], updater=None, log: Callable[[str], None] | None = print,
-              minutes: float | None = None, workers: int = 1) -> dict[str, str]:
+              minutes: float | None = None, workers: int = 1,
+              progress: Callable[[str, int, int], None] | None = None) -> dict[str, str]:
     """Lượt 1: tải dữ liệu cho mọi mã (theo thứ tự truyền vào — mã thanh khoản cao trước). Trả
     {mã: lỗi khi tải} để ghi chú; mã vẫn còn giá trong kho thì lượt 2 vẫn phân tích (thiếu BCTC thì
     thành KHÔNG XẾP HẠNG, như lệnh analyze). Quá `minutes` phút thì dừng tải (hạn mức vnstock chế độ
@@ -106,6 +107,8 @@ def fetch_all(symbols: list[str], updater=None, log: Callable[[str], None] | Non
         cfg = {**settings()["auto"], "news": False, "flows": False, "status": False}
         updater = Updater(cfg=cfg)
     errors: dict[str, str] = {}
+    if progress:
+        progress("long_download", 0, 0)
     try:          # trạng thái giao dịch cả rổ trong vài lượt gọi (thay vì mỗi mã một lượt)
         n = updater.statuses(symbols)
         if log and n:
@@ -116,11 +119,16 @@ def fetch_all(symbols: list[str], updater=None, log: Callable[[str], None] | Non
     if workers > 1 and symbols:
         years = updater.cfg.get("years", 5)
         t_px = time.monotonic()
-        steps = updater.long_prices(symbols, years, workers=workers)
+        batch = {}
+        if progress:
+            batch["batch_progress"] = lambda part, done, n: progress(f"long_{part}", done, n)
+        steps = updater.long_prices(symbols, years, workers=workers, **batch)
         if log:
             bad = sum(st.status == "error" for st in steps)
             log(f"  … giá {years} năm cho {len(symbols)} mã ({workers} luồng): "
                 f"{(time.monotonic() - t_px) / 60:.0f} phút, {bad} lỗi")
+    if progress:
+        progress("fundamentals", 0, len(symbols))
     tick = _ticker(log, "tải dữ liệu", len(symbols))
     t0 = time.monotonic()
     for i, sym in enumerate(symbols, 1):
@@ -138,6 +146,8 @@ def fetch_all(symbols: list[str], updater=None, log: Callable[[str], None] | Non
         except Exception as e:  # noqa: BLE001 - một mã lỗi không dừng cả lượt
             errors[sym] = f"{type(e).__name__}: {e}"
         tick(i, len(errors))
+        if progress:
+            progress("fundamentals", i, len(symbols))
     if log and errors:
         log(error_summary(errors))
     return errors
@@ -157,13 +167,16 @@ def error_summary(errors: dict[str, str]) -> str:
         f"    {step} — {n} mã (vd. {example[step]})" for step, n in count.most_common())
 
 
-def assess_all(symbols: list[str], log: Callable[[str], None] | None = print
+def assess_all(symbols: list[str], log: Callable[[str], None] | None = print,
+               progress: Callable[[str, int, int], None] | None = None
                ) -> tuple[dict[str, dict], dict[str, str]]:
     """Lượt 2: assess() + thẻ báo cáo từng mã. Trả ({mã: số liệu}, {mã: lỗi})."""
     from vnsa import analysis
     from vnsa.report.card import build_card
 
     rows, errors = {}, {}
+    if progress:
+        progress("assess", 0, len(symbols))
     tick = _ticker(log, "phân tích", len(symbols))
     for i, sym in enumerate(symbols, 1):
         try:
@@ -172,4 +185,6 @@ def assess_all(symbols: list[str], log: Callable[[str], None] | None = print
         except Exception as e:  # noqa: BLE001 - một mã lỗi không dừng cả lượt
             errors[sym] = f"{type(e).__name__}: {str(e)[:200]}"
         tick(i, len(errors))
+        if progress:
+            progress("assess", i, len(symbols))
     return rows, errors

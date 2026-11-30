@@ -337,7 +337,15 @@ def test_full_run_with_picks_report(market_db, monkeypatch):
     cfg = {**screen_run.screen_cfg(), "min_members": 1, "top_industries": 2, "min_fa": 0}
     monkeypatch.setattr(screen_run, "screen_cfg", lambda: cfg)
     monkeypatch.setattr("vnsa.screen.report.screen_cfg", lambda: cfg)
-    res = screen_run.run("pick", updater=_updater(), log=None)
+    events = []
+    res = screen_run.run("pick", updater=_updater(), log=None,
+                         progress=lambda phase, done, total: events.append((phase, done, total)))
+    assert list(dict.fromkeys(e[0] for e in events)) == [
+        "quick_download", "quick_store", "liquidity", "long_download", "long_store",
+        "fundamentals", "assess", "industry", "pick", "save"]
+    for phase in ("quick_download", "long_download", "fundamentals", "assess"):
+        counts = [(i, n) for key, i, n in events if key == phase and n]
+        assert counts and counts[-1][0] == counts[-1][1] and counts == sorted(counts)
     t = res.table.set_index("symbol")
     good = t[t["action"].isin(["MUA", "KHẢ QUAN"])]
     assert (t.loc[good.index, "stage"] == 4).all()                  # 2 nhóm đều dẫn đầu

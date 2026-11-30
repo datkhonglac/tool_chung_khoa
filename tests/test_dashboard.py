@@ -197,3 +197,45 @@ def test_dashboard_refreshes_stale_report_and_retries(warehouse, monkeypatch):
     assert calls == ["DEMO_A", "DEMO_A"]
     assert any("(phiên 30/11/2026)" in c.value for c in at.code)
     assert any(m.label == "Giá đóng cửa 30/11/2026" for m in at.metric)
+
+
+def test_screen_status_survives_reload_and_allows_retry(warehouse, monkeypatch):
+    from threading import Event
+    from time import sleep
+    from types import SimpleNamespace
+
+    from vnsa.screen import run
+
+    ready, finish = Event(), Event()
+    calls = []
+
+    def scan(stage, log, progress):
+        calls.append(stage)
+        if len(calls) == 1:
+            progress("quick_download", 0, 1000)
+            sleep(0.05)
+            progress("quick_download", 1, 1000)
+            ready.set()
+            assert finish.wait(90)
+            raise ValueError("mất kết nối nguồn giá")
+        return SimpleNamespace(table=["HDC"], fetch_errors=[], deep_fetch_errors={})
+
+    monkeypatch.setattr(run, "run", scan)
+    app = AppTest.from_file(APP, default_timeout=120).run()
+    app.button(key="run_market_screen").click().run()
+    try:
+        assert ready.wait(10)
+        observer = AppTest.from_file(APP, default_timeout=120).run()
+        assert observer.button(key="run_market_screen").disabled
+        assert any("Đang sàng lọc thị trường" in msg.value for msg in observer.warning)
+        eta = next(m.value for m in observer.metric if m.label == "Ước tính còn lại")
+        assert len(eta.split(":")) == 3 and calls == ["pick"]
+    finally:
+        finish.set()
+    app.run()
+    assert any("mất kết nối nguồn giá" in msg.value for msg in app.error)
+    assert not app.button(key="run_market_screen").disabled
+    app.button(key="run_market_screen").click().run()
+    app.run()
+    assert any("Đã sàng lọc xong" in msg.value for msg in app.success)
+    assert calls == ["pick", "pick"] and not app.exception

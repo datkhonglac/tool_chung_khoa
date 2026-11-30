@@ -9,7 +9,7 @@ Cài:   pip install -e ".[dashboard]"
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from time import monotonic
 
 import pandas as pd
@@ -20,6 +20,7 @@ from vnsa.config import path, settings
 from vnsa.data import autofetch
 from vnsa.data.store import Store
 from vnsa.report import charts
+from vnsa.screen.job import PHASES, ScreenJob
 
 st.set_page_config(page_title="VN Stock Analyzer", page_icon="📈", layout="wide")
 
@@ -76,7 +77,7 @@ def macro(symbol: str, stamp: float, warehouse: str):
 
 
 @st.cache_data(show_spinner=False)
-def screen_run(stamp: float, warehouse: str):
+def screen_run(stamp: int, warehouse: str, saved_runs: int):
     """Lượt sàng lọc toàn thị trường mới nhất trong kho: (bảng mã, điểm nhóm ngành, mã MUA ngoài
     nhóm dẫn đầu). Khoá đệm gồm thời điểm sửa kho và đường dẫn kho."""
     from vnsa.screen.run import latest, outside_picks
@@ -574,36 +575,66 @@ with tab_hist:
 
 
 @st.cache_resource
-def screening_lock():
-    from threading import Lock
-    return Lock()
+def screening_job(warehouse: str) -> ScreenJob:
+    return ScreenJob()
+
+
+def clock_text(seconds: int) -> str:
+    hours, rest = divmod(seconds, 3600)
+    minutes, seconds = divmod(rest, 60)
+    return f"{hours:02}:{minutes:02}:{seconds:02}"
+
+
+SCREEN_SCOPES = {"Sàng lọc đủ 4 tầng": "pick", "Chỉ lọc thanh khoản": "liquidity"}
+
+
+@st.fragment(run_every=1)
+def screen_controls(job: ScreenJob, displayed_runs: int, saved_day: str):
+    status = job.snapshot()
+    if status.saved_runs != displayed_runs:
+        st.rerun()  # Một lần sau khi ghi xong, để bảng kết quả bên dưới cũng đổi.
+    running = status.state == "running"
+    selected = st.selectbox("Phạm vi sàng lọc", list(SCREEN_SCOPES), disabled=running)
+    if st.button("Chạy sàng lọc ngay", key="run_market_screen", disabled=running):
+        job.start(SCREEN_SCOPES[selected])
+        status = job.snapshot()
+    now = monotonic()
+    scope_text = ("Chỉ lọc thanh khoản" if status.scope == "liquidity" else "Sàng lọc đủ 4 tầng")
+    if status.state == "running":
+        phase = PHASES[status.phase][0]
+        count = f" · {status.done:,}/{status.total:,} mã" if status.total else ""
+        st.warning(f"**Đang sàng lọc thị trường** · {scope_text}  \n{phase}{count}")
+        remaining = status.remaining(now)
+        elapsed_col, remaining_col = st.columns(2)
+        elapsed_col.metric("Đã chạy", clock_text(status.elapsed(now)))
+        remaining_col.metric("Ước tính còn lại", clock_text(remaining) if remaining else "Đang tính…")
+        if remaining is not None:
+            finish = datetime.now(autofetch.VN_TZ) + timedelta(seconds=remaining)
+            st.caption(f"Dự kiến xong lúc {finish:%H:%M:%S ngày %d/%m} (giờ Việt Nam).")
+        elif status.deadline is None:
+            st.caption("Đang đo tốc độ xử lý các mã đầu tiên.")
+        else:
+            st.caption("Bước hiện tại lâu hơn dự kiến. Ước lượng sẽ cập nhật khi có tiến độ mới.")
+        if status.detail:
+            st.caption(status.detail)
+    elif status.state == "success":
+        st.success(f"**Đã sàng lọc xong** · {scope_text} · {clock_text(status.elapsed(now))}  \n"
+                   f"{status.detail}")
+    elif status.state == "error":
+        st.error(f"**Sàng lọc gặp lỗi** · {scope_text} · {clock_text(status.elapsed(now))}  \n"
+                 f"{status.detail}")
+    elif saved_day:
+        st.success(f"Đã có kết quả sàng lọc phiên {saved_day}.")
+    else:
+        st.info("Chọn phạm vi rồi bấm Chạy sàng lọc ngay để tạo lượt đầu tiên.")
 
 
 with tab_screen:
-    stage = st.selectbox("Phạm vi sàng lọc", ["Sàng lọc đủ 4 tầng", "Chỉ lọc thanh khoản"])
-    st.caption("Lượt đầy đủ đầu tiên có thể mất 1–3 giờ. Giữ trang mở để theo dõi tiến độ.")
-    if st.button("Chạy sàng lọc ngay", key="run_market_screen"):
-        lock = screening_lock()
-        if lock.acquire(blocking=False):
-            try:
-                from vnsa.screen.run import run as run_screen
-                progress = st.empty()
-                with st.spinner("Đang sàng lọc thị trường…"):
-                    run_screen(stage="pick" if stage == "Sàng lọc đủ 4 tầng" else "liquidity",
-                               log=lambda message: progress.caption(str(message)))
-                progress.empty()
-                screen_run.clear()
-                st.success("Đã hoàn tất. Kết quả hiển thị bên dưới.")
-            except Exception as exc:
-                st.error(f"Lượt sàng lọc chưa hoàn tất ({type(exc).__name__}): {exc}")
-            finally:
-                lock.release()
-        else:
-            st.info("Đang có một lượt sàng lọc trên máy chủ. Hãy tải lại trang sau khi hoàn tất.")
-    sc, sc_ind, sc_out = screen_run(_stamp(), str(path("warehouse")))
-    if sc.empty:
-        st.info("Chọn phạm vi ở trên rồi bấm Chạy sàng lọc ngay để tạo lượt đầu tiên.")
-    else:
+    job = screening_job(str(path("warehouse")))
+    displayed_runs = job.snapshot().saved_runs
+    sc, sc_ind, sc_out = screen_run(_stamp(), str(path("warehouse")), displayed_runs)
+    screen_controls(job, displayed_runs, sc["as_of"].iloc[0].strftime("%d/%m/%Y") if len(sc) else "")
+    if not sc.empty:
         pct_cols = ["expected_return", "rs_6m", "eps_growth", "rs", "growth", "expected"]
 
         def _show(df: pd.DataFrame, names: dict) -> pd.DataFrame:
