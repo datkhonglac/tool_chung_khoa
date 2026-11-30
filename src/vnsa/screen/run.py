@@ -78,8 +78,24 @@ def liquidity(update: bool = True, exchanges: list[str] | None = None, limit: in
         listing = str(updater.listing()).strip()
     with Store(path("warehouse")) as store:
         uni = universe(store, exchanges)
+    if uni.empty and update:
+        from io import BytesIO
+        from urllib.request import urlopen
+
+        url = "https://raw.githubusercontent.com/datkhonglac/tool_chung_khoa/signals/history/companies.csv"
+        try:
+            with urlopen(url, timeout=25) as response:
+                saved = pd.read_csv(BytesIO(response.read()))
+            uni = (saved.loc[saved["exchange"].isin(exchanges)].dropna(subset=["symbol"])
+                   .drop_duplicates("symbol").sort_values("symbol"))
+        except (OSError, ValueError, KeyError) as exc:
+            raise ValueError(f"Không lấy được danh sách niêm yết. Nguồn trực tiếp: {listing}. "
+                             f"Bản lưu trên GitHub: {exc}") from exc
+        listing = f"Dùng danh sách dự phòng từ GitHub: {len(uni)} mã trên các sàn đã chọn."
+        if log:
+            log(listing)
     if uni.empty:
-        raise ValueError("kho chưa có danh sách niêm yết: chạy lệnh screen không kèm --no-update")
+        raise ValueError("Chưa có mã thuộc các sàn đã chọn trong danh sách niêm yết.")
     if limit:
         uni = uni.head(limit)
     uni = uni.assign(group_name=assign_groups(uni, macro_mapping()))
