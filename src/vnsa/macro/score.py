@@ -90,10 +90,6 @@ def score_drivers(scope: str, specs: list[dict], rs: dict[str, Reading],
     return MacroScore(scope, score, label(score, coverage, c), coverage, drivers)
 
 
-def _norm(text: str | None) -> str:
-    return (text or "").lower()
-
-
 def match_industry(company: dict | None, mapping: dict) -> tuple[dict, int, str] | None:
     """(mục [[industry]], cấp ICB đã khớp, tên ngành đã khớp) của một doanh nghiệp: mục đầu tiên có
     `match` khớp tên ngành ICB cấp 4, rồi cấp 3, rồi cấp 2; không khớp tên thì mục có `model` trùng
@@ -103,15 +99,17 @@ def match_industry(company: dict | None, mapping: dict) -> tuple[dict, int, str]
     levels = [(4, company.get("industry4")), (3, company.get("industry3")),
               (2, company.get("industry"))]
     for level, name in levels:
-        if not name:
+        if not isinstance(name, str) or not name.strip():
             continue
         for ind in mapping.get("industry", []):
             pat = ind.get("match")
-            if pat and re.search(pat, _norm(name), flags=re.IGNORECASE):
+            if pat and re.search(pat, name, flags=re.IGNORECASE):
                 return ind, level, name
     model = company.get("model")
+    if not isinstance(model, str) or not model.strip():
+        return None
     for ind in mapping.get("industry", []):
-        if model and ind.get("model") == model:
+        if ind.get("model") == model:
             return ind, 0, model
     return None
 

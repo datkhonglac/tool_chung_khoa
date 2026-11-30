@@ -15,7 +15,8 @@ def industry_group(company: dict | None, mapping: dict) -> str:
     found = match_industry(company, mapping)
     if found is not None:
         return found[0].get("name", found[2])
-    return (company or {}).get("industry") or UNKNOWN
+    industry = (company or {}).get("industry")
+    return industry if isinstance(industry, str) and industry.strip() else UNKNOWN
 
 
 def assign_groups(companies: pd.DataFrame, mapping: dict) -> pd.Series:

@@ -182,6 +182,19 @@ def test_groups_follow_macro_map_then_icb_level_2():
     assert industry_group({}, mapping) == "Chưa rõ ngành"
 
 
+def test_group_missing_csv_industries():
+    from io import StringIO
+
+    from vnsa.screen.groups import assign_groups
+
+    csv = "industry4,industry3,industry,model\n,,THÉP,general\n,,,bank\n,,,\n"
+    rows = pd.read_csv(StringIO(csv))
+    mapping = {"industry": [{"name": "Thép", "match": "thép"},
+                            {"name": "Ngân hàng", "model": "bank"}]}
+    for frame in (rows, rows.astype("string")):
+        assert assign_groups(frame, mapping).tolist() == ["Thép", "Ngân hàng", "Chưa rõ ngành"]
+
+
 def _members(group, n, rs, growth, expected, fa):
     return pd.DataFrame({"group_name": group, "symbol": [f"{group}{i}" for i in range(n)],
                          "rs_3m": rs, "rs_6m": rs, "above_ma50": 1.0 if rs > 0 else 0.0,
