@@ -108,8 +108,24 @@ def security_status(symbol: str) -> dict:
         status = {"CR": "TRADING_RESTRICTION_ACTIVATED", "RES": "TRADING_RESTRICTION_ACTIVATED",
                   "CTR": "CONTROL"}.get(admin)
     if status is None:
-        if halt != "NO_HALT" or sanction != "NRM" or admin not in ("NRM", "WFR", "WID", "WOV"):
-            raise NoStatus(f"DNSE chưa trả đủ trạng thái giao dịch của {symbol}.")
+        unresolved = []
+        for label, value, accepted in (
+            ("tạm ngừng giao dịch", halt, ("NO_HALT",)),
+            ("chế tài giao dịch", sanction, ("NRM",)),
+            ("quản lý mã", admin, ("NRM", "WFR", "WID", "WOV")),
+        ):
+            if value not in accepted:
+                if value is None or value == "":
+                    detail = "thiếu dữ liệu"
+                elif value == "UNSPECIFIED":
+                    detail = "DNSE ghi chưa xác định"
+                else:
+                    detail = "giá trị chưa được nhận diện"
+                unresolved.append(f"{label} ({detail})")
+        if unresolved:
+            raise NoStatus(f"Đã kết nối DNSE và nhận dữ liệu {symbol}. "
+                           f"Chưa thể xác nhận trạng thái giao dịch. "
+                           f"Mục cần kiểm tra: {', '.join(unresolved)}.")
         status = "TRADING_ACTIVATED"
 
     stamp = item.get("tradingDate") or item.get("time")
@@ -117,7 +133,10 @@ def security_status(symbol: str) -> dict:
         stamp = pd.to_datetime(stamp.get("Seconds", stamp.get("seconds")), unit="s",
                                utc=True, errors="coerce")
     else:
-        stamp = pd.to_datetime(str(stamp), utc=True, errors="coerce")
+        # Thời gian REST không ghi múi giờ được DNSE công bố theo GMT+7.
+        stamp = pd.to_datetime(str(stamp), errors="coerce")
+        if pd.notna(stamp) and stamp.tzinfo is None:
+            stamp = stamp.tz_localize(VN)
     if pd.isna(stamp):
         raise NoStatus(f"DNSE chưa cung cấp ngày dữ liệu cho {symbol}.")
     day = stamp.tz_convert(VN).date()

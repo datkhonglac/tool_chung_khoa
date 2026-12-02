@@ -98,3 +98,24 @@ def test_scan_saves_partial_results_and_stops_on_auth_failure(warehouse, monkeyp
     with Store(warehouse) as store:
         assert store.trading_status("HPG")["trading_status"] == "TRADING_ACTIVATED"
         assert store.trading_status("AAA") is None
+
+
+def test_unspecified_is_a_successful_connection_with_incomplete_status(monkeypatch):
+    reply = secdef(securityStatus="UNSPECIFIED", symbolAdminStatusCode=None)
+    monkeypatch.setattr(dnse, "_read", lambda s: [reply])
+    with pytest.raises(dnse.NoStatus) as error:
+        dnse.security_status("HPG")
+    text = str(error.value)
+    assert "Đã kết nối DNSE và nhận dữ liệu HPG" in text
+    assert "tạm ngừng giao dịch (DNSE ghi chưa xác định)" in text
+    assert "quản lý mã (thiếu dữ liệu)" in text
+    assert "chế tài" not in text
+
+
+def test_local_evening_timestamp_keeps_its_vietnamese_date(monkeypatch):
+    from datetime import timedelta
+
+    day = datetime.now(dnse.VN).date() - timedelta(days=1)
+    reply = secdef(time=f"{day} 20:30:00.000")
+    monkeypatch.setattr(dnse, "_read", lambda s: [reply])
+    assert dnse.security_status("HPG")["trading_date"] == day
