@@ -1,36 +1,30 @@
-# Danh mục mô phỏng · 2026-11-30
+# Danh mục mô phỏng · 2026-12-01
 
-Vốn ban đầu mỗi danh mục 100.000.000đ. VN-Index từ đầu -0.06%.
+Vốn ban đầu mỗi danh mục 100.000.000đ. VN-Index từ đầu +1.33%.
 
 | Danh mục | NAV | Lãi/lỗ ròng | Sụt vốn tối đa | Tiền khả dụng |
 |---|---:|---:|---:|---:|
-| Cơ bản | 100.236.750đ | +0.24% | 0.00% | 16.491.750đ |
+| Cơ bản | 101.591.750đ | +1.59% | 0.00% | 16.491.750đ |
 | Kỹ thuật | 100.000.000đ | +0.00% | 0.00% | 100.000.000đ |
-| Vĩ mô và ngành | 100.235.425đ | +0.24% | 0.00% | 70.095.425đ |
-| Kết hợp | 100.794.962đ | +0.79% | 0.00% | 15.774.962đ |
-| Kết hợp · giảm trần ngành | 100.661.250đ | +0.66% | 0.00% | 24.311.250đ |
-| Chia đều | 99.951.825đ | -0.05% | 0.05% | 14.516.825đ |
-| Danh mục đề xuất | 100.794.962đ | +0.79% | 0.00% | 15.774.962đ |
+| Vĩ mô và ngành | 100.155.425đ | +0.16% | 0.08% | 70.095.425đ |
+| Kết hợp | 101.784.962đ | +1.78% | 0.00% | 15.774.962đ |
+| Kết hợp · giảm trần ngành | 101.571.250đ | +1.57% | 0.00% | 24.311.250đ |
+| Chia đều | 100.781.825đ | +0.78% | 0.05% | 14.516.825đ |
+| Danh mục đề xuất | 101.784.962đ | +1.78% | 0.00% | 15.774.962đ |
 
 **Chiến lược đề xuất:** Kết hợp. Đang quan sát 0/60 kỳ.
 Kỳ hiện tại: Chưa tới kỳ cơ cấu.
 
 ## Danh mục đề xuất
 
-Đang giữ: FPT 18.4%, HPG 17.9%, MWG 13.8%, TCB 18.2%, VNM 16.1%.
-Lãi/lỗ kỳ này 794.962đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 794.962đ. Phí, thuế và trượt giá lũy kế 210.038đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 794.962đ.
-Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 0đ, giao dịch 794.962đ.
-- MWG: đóng góp -54.900đ. Từ lần mua gần nhất: FA 84.84 → 84.80, TA 21.51 → 23.30, vĩ mô ngành 0.64 → 0.64.
-- HPG: đóng góp -45.112đ. Từ lần mua gần nhất: FA 76.06 → 75.97, TA 17.29 → 18.33.
-- TCB: đóng góp 89.550đ.
-- VNM: đóng góp 290.325đ.
-- FPT: đóng góp 515.100đ.
-- MWG: Mua mô phỏng 200.0 cp ở 69.800đ, chi phí 34.900đ.
-- TCB: Mua mô phỏng 900.0 cp ở 20.200đ, chi phí 45.450đ.
-- HPG: Mua mô phỏng 900.0 cp ở 20.050đ, chi phí 45.112đ.
-- FPT: Mua mô phỏng 400.0 cp ở 44.900đ, chi phí 44.900đ.
-- VNM: Mua mô phỏng 300.0 cp ở 52.900đ, chi phí 39.675đ.
+Đang giữ: FPT 17.9%, HPG 17.9%, MWG 13.6%, TCB 19.1%, VNM 15.9%.
+Lãi/lỗ kỳ này 990.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 1.784.962đ. Phí, thuế và trượt giá lũy kế 210.038đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 1.182.976đ, ngành 327.308đ, chọn mã trong ngành 542.855đ, phần thiếu đối chiếu -1.063.140đ, giao dịch 0đ.
+- FPT: đóng góp -280.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 18.87, vĩ mô ngành -0.13 → -0.02.
+- MWG: đóng góp -80.000đ. Từ lần mua gần nhất: FA 84.84 → 84.84, TA 21.51 → 22.21, vĩ mô ngành 0.64 → 0.64.
+- HPG: đóng góp 225.000đ.
+- TCB: đóng góp 1.125.000đ.
 
 Mục tiêu chốt tại 2026-11-27:
 - MWG 20.0%: Hạng 1/7, điểm 64.4; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 85, TA 22, vĩ mô ngành 0.64, vĩ mô chung 0.04, giá/hợp lý 68800/105660đ · ROE năm 2025 23.3%, RSI14 36, Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tổng mức bán lẻ tăng.
@@ -47,20 +41,15 @@ Mục tiêu chốt tại 2026-11-27:
 
 ## Cơ bản
 
-Đang giữ: DGC 18.3%, FPT 18.5%, MBB 14.6%, MWG 13.9%, TCB 18.3%.
-Lãi/lỗ kỳ này 236.750đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 236.750đ. Phí, thuế và trượt giá lũy kế 208.250đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 236.750đ.
-Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 0đ, giao dịch 236.750đ.
-- DGC: đóng góp -316.500đ. Từ lần mua gần nhất: FA 76.76 → 76.76, TA 10.59 → 20.55, vĩ mô ngành -0.06 → -0.04.
-- MWG: đóng góp -54.900đ. Từ lần mua gần nhất: FA 84.84 → 84.80, TA 21.51 → 23.30, vĩ mô ngành 0.64 → 0.64.
-- MBB: đóng góp 3.500đ.
-- TCB: đóng góp 89.550đ.
-- FPT: đóng góp 515.100đ.
-- FPT: Mua mô phỏng 400.0 cp ở 44.900đ, chi phí 44.900đ.
-- TCB: Mua mô phỏng 900.0 cp ở 20.200đ, chi phí 45.450đ.
-- MWG: Mua mô phỏng 200.0 cp ở 69.800đ, chi phí 34.900đ.
-- MBB: Mua mô phỏng 800.0 cp ở 18.250đ, chi phí 36.500đ.
-- DGC: Mua mô phỏng 600.0 cp ở 31.000đ, chi phí 46.500đ.
+Đang giữ: DGC 18.3%, FPT 18.0%, MBB 14.7%, MWG 13.6%, TCB 19.1%.
+Lãi/lỗ kỳ này 1.355.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 1.591.750đ. Phí, thuế và trượt giá lũy kế 208.250đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 1.165.236đ, ngành 588.940đ, chọn mã trong ngành 397.521đ, phần thiếu đối chiếu -796.697đ, giao dịch 0đ.
+- FPT: đóng góp -280.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 18.87, vĩ mô ngành -0.13 → -0.02.
+- MWG: đóng góp -80.000đ. Từ lần mua gần nhất: FA 84.84 → 84.84, TA 21.51 → 22.21, vĩ mô ngành 0.64 → 0.64.
+- DGC: đóng góp 270.000đ.
+- MBB: đóng góp 320.000đ.
+- TCB: đóng góp 1.125.000đ.
 
 Mục tiêu chốt tại 2026-11-27:
 - FPT 20.0%: Hạng 1/10, điểm 94.5; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 92, TA 8, vĩ mô ngành -0.13, vĩ mô chung 0.04, giá/hợp lý 44600/81108đ · ROE năm 2025 28.3%, RSI14 32, USD/VND · VND yếu: doanh thu xuất khẩu phần mềm quy đổi tăng.
@@ -82,14 +71,11 @@ Mục tiêu chốt tại 2026-11-27:
 
 ## Vĩ mô và ngành
 
-Đang giữ: MWG 13.9%, VNM 16.2%.
-Lãi/lỗ kỳ này 235.425đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 235.425đ. Phí, thuế và trượt giá lũy kế 74.575đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 235.425đ.
-Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 0đ, giao dịch 235.425đ.
-- MWG: đóng góp -54.900đ. Từ lần mua gần nhất: FA 84.84 → 84.80, TA 21.51 → 23.30, vĩ mô ngành 0.64 → 0.64.
-- VNM: đóng góp 290.325đ.
-- MWG: Mua mô phỏng 200.0 cp ở 69.800đ, chi phí 34.900đ.
-- VNM: Mua mô phỏng 300.0 cp ở 52.900đ, chi phí 39.675đ.
+Đang giữ: MWG 13.8%, VNM 16.2%.
+Lãi/lỗ kỳ này -80.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 155.425đ. Phí, thuế và trượt giá lũy kế 74.575đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 419.371đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu -499.371đ, giao dịch 0đ.
+- MWG: đóng góp -80.000đ. Từ lần mua gần nhất: FA 84.84 → 84.84, TA 21.51 → 22.21, vĩ mô ngành 0.64 → 0.64.
 
 Mục tiêu chốt tại 2026-11-27:
 - MWG 20.0%: Hạng 1/2, điểm 63.9; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 85, TA 22, vĩ mô ngành 0.64, vĩ mô chung 0.04, giá/hợp lý 68800/105660đ · ROE năm 2025 23.3%, RSI14 36, Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tổng mức bán lẻ tăng.
@@ -98,20 +84,14 @@ Mục tiêu chốt tại 2026-11-27:
 
 ## Kết hợp
 
-Đang giữ: FPT 18.4%, HPG 17.9%, MWG 13.8%, TCB 18.2%, VNM 16.1%.
-Lãi/lỗ kỳ này 794.962đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 794.962đ. Phí, thuế và trượt giá lũy kế 210.038đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 794.962đ.
-Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 0đ, giao dịch 794.962đ.
-- MWG: đóng góp -54.900đ. Từ lần mua gần nhất: FA 84.84 → 84.80, TA 21.51 → 23.30, vĩ mô ngành 0.64 → 0.64.
-- HPG: đóng góp -45.112đ. Từ lần mua gần nhất: FA 76.06 → 75.97, TA 17.29 → 18.33.
-- TCB: đóng góp 89.550đ.
-- VNM: đóng góp 290.325đ.
-- FPT: đóng góp 515.100đ.
-- MWG: Mua mô phỏng 200.0 cp ở 69.800đ, chi phí 34.900đ.
-- TCB: Mua mô phỏng 900.0 cp ở 20.200đ, chi phí 45.450đ.
-- HPG: Mua mô phỏng 900.0 cp ở 20.050đ, chi phí 45.112đ.
-- FPT: Mua mô phỏng 400.0 cp ở 44.900đ, chi phí 44.900đ.
-- VNM: Mua mô phỏng 300.0 cp ở 52.900đ, chi phí 39.675đ.
+Đang giữ: FPT 17.9%, HPG 17.9%, MWG 13.6%, TCB 19.1%, VNM 15.9%.
+Lãi/lỗ kỳ này 990.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 1.784.962đ. Phí, thuế và trượt giá lũy kế 210.038đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 1.182.976đ, ngành 327.308đ, chọn mã trong ngành 542.855đ, phần thiếu đối chiếu -1.063.140đ, giao dịch 0đ.
+- FPT: đóng góp -280.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 18.87, vĩ mô ngành -0.13 → -0.02.
+- MWG: đóng góp -80.000đ. Từ lần mua gần nhất: FA 84.84 → 84.84, TA 21.51 → 22.21, vĩ mô ngành 0.64 → 0.64.
+- HPG: đóng góp 225.000đ.
+- TCB: đóng góp 1.125.000đ.
 
 Mục tiêu chốt tại 2026-11-27:
 - MWG 20.0%: Hạng 1/7, điểm 64.4; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 85, TA 22, vĩ mô ngành 0.64, vĩ mô chung 0.04, giá/hợp lý 68800/105660đ · ROE năm 2025 23.3%, RSI14 36, Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tổng mức bán lẻ tăng.
@@ -123,20 +103,14 @@ Mục tiêu chốt tại 2026-11-27:
 
 ## Kết hợp · giảm trần ngành
 
-Đang giữ: FPT 13.8%, HPG 15.9%, MWG 13.8%, TCB 16.2%, VNM 16.1%.
-Lãi/lỗ kỳ này 661.250đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 661.250đ. Phí, thuế và trượt giá lũy kế 188.750đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 661.250đ.
-Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 0đ, giao dịch 661.250đ.
-- MWG: đóng góp -54.900đ. Từ lần mua gần nhất: FA 84.84 → 84.80, TA 21.51 → 23.30, vĩ mô ngành 0.64 → 0.64.
-- HPG: đóng góp -40.100đ. Từ lần mua gần nhất: FA 76.06 → 75.97, TA 17.29 → 18.33.
-- TCB: đóng góp 79.600đ.
-- VNM: đóng góp 290.325đ.
-- FPT: đóng góp 386.325đ.
-- MWG: Mua mô phỏng 200.0 cp ở 69.800đ, chi phí 34.900đ.
-- TCB: Mua mô phỏng 800.0 cp ở 20.200đ, chi phí 40.400đ.
-- HPG: Mua mô phỏng 800.0 cp ở 20.050đ, chi phí 40.100đ.
-- FPT: Mua mô phỏng 300.0 cp ở 44.900đ, chi phí 33.675đ.
-- VNM: Mua mô phỏng 300.0 cp ở 52.900đ, chi phí 39.675đ.
+Đang giữ: FPT 13.5%, HPG 16.0%, MWG 13.6%, TCB 17.0%, VNM 15.9%.
+Lãi/lỗ kỳ này 910.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 1.571.250đ. Phí, thuế và trượt giá lũy kế 188.750đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 1.062.341đ, ngành 290.941đ, chọn mã trong ngành 482.538đ, phần thiếu đối chiếu -925.820đ, giao dịch 0đ.
+- FPT: đóng góp -210.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 18.87, vĩ mô ngành -0.13 → -0.02.
+- MWG: đóng góp -80.000đ. Từ lần mua gần nhất: FA 84.84 → 84.84, TA 21.51 → 22.21, vĩ mô ngành 0.64 → 0.64.
+- HPG: đóng góp 200.000đ.
+- TCB: đóng góp 1.000.000đ.
 
 Mục tiêu chốt tại 2026-11-27:
 - MWG 17.5%: Hạng 1/7, điểm 64.4; mục tiêu 17.5% sau giới hạn vốn/ngành. FA 85, TA 22, vĩ mô ngành 0.64, vĩ mô chung 0.04, giá/hợp lý 68800/105660đ · ROE năm 2025 23.3%, RSI14 36, Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tổng mức bán lẻ tăng.
@@ -148,30 +122,19 @@ Mục tiêu chốt tại 2026-11-27:
 
 ## Chia đều
 
-Đang giữ: DGC 9.2%, FPT 9.3%, GMD 9.8%, HPG 8.0%, MBB 9.2%, MWG 7.0%, SSI 9.6%, TCB 8.1%, VCB 9.9%, VNM 5.4%.
-Lãi/lỗ kỳ này -48.175đ. Đã thực hiện lũy kế 0đ, chưa thực hiện -48.175đ. Phí, thuế và trượt giá lũy kế 213.175đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ -48.175đ.
-Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 0đ, giao dịch -48.175đ.
-- DGC: đóng góp -158.250đ. Từ lần mua gần nhất: FA 76.76 → 76.76, TA 10.59 → 20.55, vĩ mô ngành -0.06 → -0.04.
-- SSI: đóng góp -99.063đ. Từ lần mua gần nhất: FA 55.36 → 54.99, TA 11.17 → 20.15, vĩ mô ngành -0.02 → -0.06.
-- GMD: đóng góp -94.775đ. Từ lần mua gần nhất: FA 63.77 → 63.84, TA 10.63 → 10.28.
-- VCB: đóng góp -44.900đ. Từ lần mua gần nhất: FA 76.95 → 76.72, TA 7.92 → 7.61, vĩ mô ngành -0.17 → -0.17.
-- MWG: đóng góp -27.450đ. Từ lần mua gần nhất: FA 84.84 → 84.80, TA 21.51 → 23.30, vĩ mô ngành 0.64 → 0.64.
-- HPG: đóng góp -20.050đ. Từ lần mua gần nhất: FA 76.06 → 75.97, TA 17.29 → 18.33.
-- MBB: đóng góp 2.188đ.
-- TCB: đóng góp 39.800đ.
-- VNM: đóng góp 96.775đ.
-- FPT: đóng góp 257.550đ.
-- DGC: Mua mô phỏng 300.0 cp ở 31.000đ, chi phí 23.250đ.
-- FPT: Mua mô phỏng 200.0 cp ở 44.900đ, chi phí 22.450đ.
-- GMD: Mua mô phỏng 200.0 cp ở 49.550đ, chi phí 24.775đ.
-- HPG: Mua mô phỏng 400.0 cp ở 20.050đ, chi phí 20.050đ.
-- MBB: Mua mô phỏng 500.0 cp ở 18.250đ, chi phí 22.812đ.
-- MWG: Mua mô phỏng 100.0 cp ở 69.800đ, chi phí 17.450đ.
-- SSI: Mua mô phỏng 500.0 cp ở 19.250đ, chi phí 24.062đ.
-- TCB: Mua mô phỏng 400.0 cp ở 20.200đ, chi phí 20.200đ.
-- VCB: Mua mô phỏng 200.0 cp ở 49.800đ, chi phí 24.900đ.
-- VNM: Mua mô phỏng 100.0 cp ở 52.900đ, chi phí 13.225đ.
+Đang giữ: DGC 9.2%, FPT 9.0%, GMD 9.6%, HPG 8.1%, MBB 9.3%, MWG 6.9%, SSI 9.6%, TCB 8.6%, VCB 10.0%, VNM 5.4%.
+Lãi/lỗ kỳ này 830.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 781.825đ. Phí, thuế và trượt giá lũy kế 213.175đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 1.188.751đ, ngành 373.577đ, chọn mã trong ngành -189.373đ, phần thiếu đối chiếu -542.955đ, giao dịch 0đ.
+- FPT: đóng góp -140.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 18.87, vĩ mô ngành -0.13 → -0.02.
+- GMD: đóng góp -120.000đ. Từ lần mua gần nhất: FA 63.77 → 63.99, TA 10.63 → 9.59.
+- MWG: đóng góp -40.000đ. Từ lần mua gần nhất: FA 84.84 → 84.84, TA 21.51 → 22.21, vĩ mô ngành 0.64 → 0.64.
+- SSI: đóng góp 75.000đ.
+- HPG: đóng góp 100.000đ.
+- VCB: đóng góp 120.000đ.
+- DGC: đóng góp 135.000đ.
+- MBB: đóng góp 200.000đ.
+- TCB: đóng góp 500.000đ.
 
 Mục tiêu chốt tại 2026-11-27:
 - DGC 10.0%: Chia đều các mã đủ điều kiện. FA 77, TA 11, vĩ mô ngành -0.06, vĩ mô chung 0.04, giá/hợp lý 30000/47175đ · ROE năm 2025 21.1%, RSI14 27, USD/VND · xuất khẩu nhiều: VND yếu có lợi.
