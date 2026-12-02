@@ -239,3 +239,23 @@ def test_screen_status_survives_reload_and_allows_retry(warehouse, monkeypatch):
     app.run()
     assert any("Đã sàng lọc xong" in msg.value for msg in app.success)
     assert calls == ["pick", "pick"] and not app.exception
+
+
+def test_dnse_check_from_screener(warehouse, monkeypatch):
+    from datetime import datetime
+    from vnsa.data.providers import dnse
+
+    calls = []
+
+    def read(sym):
+        calls.append(sym)
+        return {"symbol": sym, "securityStatus": "NO_HALT", "symbolAdminStatusCode": "NRM",
+                "symbolTradingSanctionStatusCode": "NRM", "time": datetime.now(dnse.VN).isoformat()}
+
+    monkeypatch.setattr(dnse, "_read", read)
+    at = AppTest.from_file(APP, default_timeout=120).run()
+    assert not calls
+    next(b for b in at.button if b.label == "Kiểm tra kết nối DNSE").click().run()
+    assert not at.exception
+    assert calls == ["HPG"]
+    assert any("Đã kết nối DNSE · HPG" in s.value for s in at.success)

@@ -157,7 +157,8 @@ Kiểm tra lại bằng `python scripts/probe_v5.py FPT`.
 |---|---|
 | Giá ngày, VNINDEX (CafeF) | chạy bình thường |
 | BCTC, hồ sơ, sàn/ngành, cổ tức | dùng bản đã lưu (kho, nhánh `signals` qua `history import`); mã mới chưa có thì thiếu FA |
-| Bảng giá trong phiên (`monitor`), trạng thái giao dịch, tin tức | tạm ngừng (`monitor` in "Bỏ qua") |
+| Trạng thái giao dịch theo mã khi phân tích và sàng lọc | đọc từ DNSE LightSpeed khi có khóa |
+| Bảng giá trong phiên (`monitor`), tin tức | tạm ngừng (`monitor` in "Bỏ qua") |
 
 Không cần cài vnstock nữa (workflow đã bỏ bước cài). Danh sách niêm yết (sàn, ngành, số cp) giờ được
 lưu vào nhánh `signals` (`history/companies.csv`); máy mới chạy `python -m vnsa.cli history import --git
@@ -589,6 +590,12 @@ Codespaces tự mở cổng 8501 (tab **Ports** → biểu tượng 🌐 nếu t
 `pip install -e ".[dashboard]"` rồi chạy cùng lệnh, mở http://localhost:8501. Dashboard có 6 tab:
 tổng quan khuyến nghị, kỹ thuật & kế hoạch, tài chính, định giá (chỉnh g1/WACC), rủi ro (biểu đồ quạt
 Monte Carlo), backtest (thanh trượt ngưỡng). Ô **Mã bất kỳ** ở thanh bên tự tải dữ liệu cho mã mới.
+
+Để đọc trạng thái giao dịch từ DNSE, thêm hai khóa `DNSE_API_KEY` và `DNSE_API_SECRET` ở cấp
+cao nhất trong **Settings → Secrets** của ứng dụng Streamlit, hoặc đặt hai biến môi trường này
+khi chạy từ dòng lệnh. Trong **Sàng lọc thị trường**, bấm **Kiểm tra kết nối DNSE** để đọc thử
+trạng thái và ngày dữ liệu của HPG. Khi chạy đủ bốn tầng, tool kiểm tra những mã qua lọc
+thanh khoản. Nguồn DNSE ở bước này chỉ đọc dữ liệu thị trường.
 
 ## 10. Kiểm tra toàn bộ trên dữ liệu thật
 

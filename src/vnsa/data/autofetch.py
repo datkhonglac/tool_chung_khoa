@@ -31,6 +31,7 @@ import pandas as pd
 from vnsa import market
 from vnsa.config import path, settings
 from vnsa.data.cleaning import validate_prices
+from vnsa.data.providers import dnse
 from vnsa.data.store import Store
 
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
@@ -106,6 +107,7 @@ class Updater:
         self.cfg = cfg or settings()["auto"]
         self.cafef = price_provider or CafeFProvider(pause=self.cfg["pause"], log=log)
         self.vn = vnstock_provider or VnstockProvider()
+        self.use_dnse_status = vnstock_provider is None and dnse.configured()
         self.now = now or (lambda: datetime.now(VN_TZ))
         self.index = settings()["valuation"]["index"]
         self._listing_step: Step | None = None     # mỗi lượt chỉ kiểm tra danh sách một lần
@@ -404,7 +406,7 @@ class Updater:
         return Step("tin tức", "ok", f"{n} tiêu đề (vnstock/VCI, chỉ tham khảo)")
 
     def _status(self, store: Store, sym: str) -> Step | None:
-        """Trạng thái giao dịch (bảng giá VCI: bình thường / hạn chế / tạm ngừng...), tải lại khi cũ
+        """Trạng thái giao dịch (DNSE nếu đã cấu hình, còn lại dùng bảng giá VCI), tải lại khi cũ
         hơn `[auto] status_max_age_hours`. Tắt bằng `[auto] status = false`."""
         get = getattr(self.vn, "board", None)
         if not self.cfg.get("status", False) or get is None:
@@ -415,7 +417,7 @@ class Updater:
             if age < self.cfg.get("status_max_age_hours", 12):
                 return Step("trạng thái", "skip", f"{have['trading_status']} (tải {age:.0f} giờ trước)")
         try:
-            board = get([sym])
+            board = pd.DataFrame([dnse.security_status(sym)]) if self.use_dnse_status else get([sym])
             store.write_status(board)
         except Exception as e:  # noqa: BLE001 - không có trạng thái vẫn phân tích được
             return Step("trạng thái", "error", f"{e}; bỏ qua trạng thái giao dịch")
@@ -423,7 +425,24 @@ class Updater:
         return Step("trạng thái", "ok", str(st))
 
     def statuses(self, symbols: list[str]) -> int:
-        """Trạng thái giao dịch của nhiều mã một lượt (bảng giá 50 mã/lần gọi) — cho sàng lọc."""
+        """Cập nhật trạng thái cho các mã qua tầng thanh khoản."""
+        if self.use_dnse_status and symbols:
+            rows = []
+            last_missing = None
+            try:
+                for symbol in dict.fromkeys(symbols):
+                    try:
+                        rows.append(dnse.security_status(symbol))
+                    except dnse.NoStatus as exc:
+                        last_missing = str(exc)
+            finally:
+                # Lỗi chung (xác thực, hạn mức, mạng) dừng loạt gọi, vẫn lưu được mã đã tải.
+                if rows:
+                    with Store(path("warehouse")) as store:
+                        store.write_status(pd.DataFrame(rows))
+            if not rows and last_missing:
+                raise dnse.NoStatus(last_missing)
+            return len(rows)
         get = getattr(self.vn, "board", None)
         if get is None or not symbols:
             return 0

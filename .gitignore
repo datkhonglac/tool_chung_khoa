@@ -1,5 +1,6 @@
 # Bí mật — KHÔNG BAO GIỜ commit
 .env
+.streamlit/secrets.toml
 
 # Môi trường ảo, cache
 .venv/

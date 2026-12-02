@@ -18,6 +18,7 @@ import streamlit as st
 from vnsa import analysis, market
 from vnsa.config import path, settings
 from vnsa.data import autofetch
+from vnsa.data.providers import dnse
 from vnsa.data.store import Store
 from vnsa.report import charts
 from vnsa.screen.job import PHASES, ScreenJob
@@ -99,6 +100,20 @@ def fmt_num(x, d: int = 0) -> str:
     return "—" if pd.isna(x) else f"{x:,.{d}f}"
 
 
+def dnse_check():
+    if st.button("Kiểm tra kết nối DNSE", help="Đọc trạng thái giao dịch của HPG"):
+        try:
+            with st.spinner("Đang kiểm tra HPG trên DNSE…"):
+                row = dnse.security_status("HPG")
+        except dnse.NoStatus as exc:
+            st.warning(str(exc))
+        except dnse.DNSEError as exc:
+            st.error(str(exc))
+        else:
+            label = dnse.STATUS_LABELS[row["trading_status"]]
+            st.success(f"Đã kết nối DNSE · HPG {label} · dữ liệu ngày {row['trading_date']:%d/%m/%Y}.")
+
+
 st.title("📈 VN Stock Analyzer")
 # Trang mô phỏng có thể mở ngay cả khi kho DuckDB chưa được khởi tạo.
 if st.sidebar.radio("Không gian làm việc", ["Phân tích cổ phiếu", "Danh mục mô phỏng"],
@@ -143,12 +158,14 @@ with st.sidebar:
 
 stamp = _stamp()
 if not stamp:
+    dnse_check()
     st.info("Nhập mã (ví dụ FPT) ở thanh bên rồi bấm Lấy dữ liệu & phân tích để khởi tạo kho.  Chạy `python -m vnsa.cli fetch` và `python -m vnsa.cli "
              "fetch-bctc` (hoặc `python -m vnsa.cli load --sample` để thử) rồi tải lại trang.")
     st.stop()
 
 available = analysis.symbols()
 if not available:
+    dnse_check()
     st.info("Nhập mã tại thanh bên để tải dữ liệu đầu tiên.")
     st.stop()
 watch = [s for s in settings()["watchlist"]["symbols"] if s in available] or available
@@ -630,6 +647,7 @@ def screen_controls(job: ScreenJob, displayed_runs: int, saved_day: str):
 
 
 with tab_screen:
+    dnse_check()
     job = screening_job(str(path("warehouse")))
     displayed_runs = job.snapshot().saved_runs
     sc, sc_ind, sc_out = screen_run(_stamp(), str(path("warehouse")), displayed_runs)

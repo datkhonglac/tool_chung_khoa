@@ -112,7 +112,8 @@ def fetch_all(symbols: list[str], updater=None, log: Callable[[str], None] | Non
     try:          # trạng thái giao dịch cả rổ trong vài lượt gọi (thay vì mỗi mã một lượt)
         n = updater.statuses(symbols)
         if log and n:
-            log(f"  … trạng thái giao dịch {n} mã (bảng giá VCI)")
+            source = "DNSE LightSpeed" if getattr(updater, "use_dnse_status", False) else "bảng giá VCI"
+            log(f"  … trạng thái giao dịch {n}/{len(symbols)} mã ({source})")
     except Exception as e:  # noqa: BLE001
         if log:
             log(f"  ! không lấy được trạng thái giao dịch: {e}")
