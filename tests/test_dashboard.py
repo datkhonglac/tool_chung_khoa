@@ -11,6 +11,9 @@ APP = str(Path(__file__).resolve().parents[1] / "dashboard" / "app.py")
 @pytest.fixture(autouse=True)
 def offline_close_refresh(monkeypatch):
     from vnsa.data import autofetch
+    from vnsa import history
+
+    monkeypatch.setattr(history, "restore_financial_archive", lambda warehouse: {})
 
     monkeypatch.setattr(autofetch, "refresh_close", lambda sym: autofetch.Step("giá", "skip", ""))
 
@@ -29,7 +32,7 @@ def test_dashboard_symbol_without_statements(warehouse):
     at = AppTest.from_file(APP, default_timeout=120).run()
     at.selectbox(key="symbol").select("DEMO_B").run()
     assert not at.exception, at.exception
-    assert any("fetch-bctc DEMO_B" in i.value for i in at.info)
+    assert any("chưa có BCTC năm của DEMO_B" in i.value for i in at.info)
 
 
 def test_dashboard_without_warehouse(tmp_path, monkeypatch):
@@ -259,3 +262,34 @@ def test_dnse_check_from_screener(warehouse, monkeypatch):
     assert not at.exception
     assert calls == ["HPG"]
     assert any("Đã kết nối DNSE · HPG" in s.value for s in at.success)
+
+
+def test_statements_restore_retries_and_refreshes_report(warehouse, monkeypatch):
+    import pandas as pd
+    from conftest import _fundamentals
+    from vnsa import history
+    from vnsa.data.store import Store
+
+    calls = []
+
+    def restore(db):
+        calls.append(db)
+        if len(calls) == 1:
+            raise OSError("nguồn tạm thời không phản hồi")
+        with Store(db) as store:
+            store.write_companies(pd.DataFrame([{"symbol": "DEMO_B", "exchange": "HOSE",
+                                                 "model": "bank"}]), "lịch sử")
+            store.write_fundamentals(_fundamentals("DEMO_B"), "lịch sử")
+        return {}
+
+    monkeypatch.setattr(history, "restore_financial_archive", restore)
+    at = AppTest.from_file(APP, default_timeout=120).run()
+    at.selectbox(key="symbol").select("DEMO_B").run()
+    assert len(calls) == 1
+    assert any("Chưa nạp được bản lưu" in item.value for item in at.warning)
+    at.button(key="retry_statements").click().run()
+    assert not at.exception
+    assert len(calls) == 2
+    assert any("BCTC năm gần nhất" in item.value for item in at.caption)
+    assert any(item.label == "Thu nhập thặng dư" for item in at.metric)
+    assert not any("chưa có BCTC năm" in item.value for item in at.info)

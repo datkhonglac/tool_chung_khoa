@@ -10,12 +10,14 @@ Cài:   pip install -e ".[dashboard]"
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+from http.client import HTTPException
 from time import monotonic
 
+import duckdb
 import pandas as pd
 import streamlit as st
 
-from vnsa import analysis, market
+from vnsa import analysis, history, market
 from vnsa.config import path, settings
 from vnsa.data import autofetch
 from vnsa.data.providers import dnse
@@ -30,6 +32,31 @@ def _stamp() -> int:
     """Thời điểm sửa kho: đổi khi nạp dữ liệu mới, dùng làm khoá bộ nhớ đệm."""
     p = path("warehouse")
     return p.stat().st_mtime_ns if p.exists() else 0
+
+
+@st.cache_resource(ttl=6 * 3600, show_spinner="Đang nạp bản lưu báo cáo tài chính…")
+def seed_statements(warehouse: str, file_id: int):
+    # Mỗi kho trên đĩa chỉ nạp một lần trong khoảng này, dùng chung giữa các phiên.
+    return history.restore_financial_archive(warehouse)
+
+
+def sync_statements():
+    warehouse = path("warehouse")
+    if not warehouse.exists():
+        with Store(warehouse):
+            pass
+    key = (str(warehouse), warehouse.stat().st_ino)
+    failed_key, failed_at, error = st.session_state.get("archive_failure", (None, 0, ""))
+    if failed_key == key and monotonic() - failed_at < 300:
+        return error
+    try:
+        seed_statements(*key)
+    except (OSError, ValueError, RuntimeError, duckdb.Error, HTTPException) as exc:
+        error = f"Chưa nạp được bản lưu BCTC từ GitHub ({exc})."
+        st.session_state["archive_failure"] = (key, monotonic(), error)
+        return error
+    st.session_state.pop("archive_failure", None)
+    return ""
 
 
 @st.cache_data(show_spinner=False, max_entries=64)
@@ -143,6 +170,13 @@ with st.sidebar:
     with st.form("auto_fetch", clear_on_submit=True):
         new = st.text_input("Mã bất kỳ (HOSE/HNX/UPCoM)", placeholder="VD: SHS, VCB, ACV")
         go = st.form_submit_button("Lấy dữ liệu & phân tích")
+    archive_error = ""
+    if path("warehouse").exists() or (go and new.strip()):
+        archive_error = sync_statements()
+        if archive_error:
+            st.warning(archive_error)
+            st.button("Thử tải lại BCTC", key="retry_statements",
+                      on_click=st.session_state.pop, args=("archive_failure", None))
     if go and new.strip():
         sym = new.strip().upper()
         with st.spinner(f"Đang tải {sym} từ CafeF và vnstock (lần đầu khoảng 10–30 giây)..."):
@@ -313,13 +347,21 @@ with tab_ta:
         for n in plan.notes:
             st.caption(f"! {n}")
 
+missing_fin = (f"Kho chưa có BCTC năm của {symbol}. " +
+               (archive_error or "Bản lưu hiện tại trên GitHub cũng chưa có báo cáo năm cho mã này."))
+
 with tab_fa:
     if data.fin.empty:
-        st.info(f"Chưa có BCTC. Chạy `python -m vnsa.cli fetch-bctc {symbol}`.")
+        st.info(missing_fin)
     else:
         from vnsa.fa.ratios import compute_ratios, format_ratios
         from vnsa.fa.scores import FSCORE_CRITERIA, GROUPS, z_zone
 
+        periods = f"BCTC năm gần nhất trong kho: {int(data.fin['year'].max())}"
+        if not data.quarterly.empty:
+            q = data.quarterly.sort_values(["year", "quarter"]).iloc[-1]
+            periods += f" · Báo cáo quý gần nhất: Q{int(q['quarter'])}/{int(q['year'])}"
+        st.caption(periods)
         fin_note = market.financial_note(symbol)
         if fin_note:
             from vnsa.fa.scores import FIN_GROUPS
@@ -366,7 +408,7 @@ with tab_fa:
 
 with tab_val:
     if data.fin.empty:
-        st.info(f"Chưa có BCTC. Chạy `python -m vnsa.cli fetch-bctc {symbol}`.")
+        st.info(missing_fin)
     elif market.financial_note(symbol):
         from vnsa.fa.fair_value import METHOD_NAMES
 

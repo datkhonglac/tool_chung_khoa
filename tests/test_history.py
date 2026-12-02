@@ -83,3 +83,39 @@ def test_companies_saved_and_seeded_from_screen(warehouse, tmp_path):
         assert c.loc["BBB", "industry"] == "Xây dựng"               # companies.csv ưu tiên
         assert store.company("AAA")["shares_out"] == 382e6
     assert history.import_history(tmp_path)["companies"] == 0       # lần hai: đã có
+
+
+def test_financial_archive_preserves_live_periods_and_restores_bank_model(warehouse, monkeypatch):
+    from io import BytesIO
+    import pytest
+
+    files = {
+        "fundamentals.csv": "symbol,year,equity,net_income_parent\nSSB,2024,95,9\nSSB,2025,100,10",
+        "fundamentals_q.csv": "symbol,year,quarter,equity,net_income_parent\nSSB,2026,3,105,3",
+        "companies.csv": "symbol,exchange,industry,model,shares_out\nSSB,HOSE,Ngân hàng,bank,90",
+    }
+
+    def download(url, timeout):
+        return BytesIO(files[url.rsplit("/", 1)[1]].encode())
+
+    monkeypatch.setattr(history, "urlopen", download)
+    with Store(warehouse) as store:
+        store.write_companies(pd.DataFrame([{"symbol": "SSB", "exchange": "HOSE",
+                                             "model": "general"}]), "live")
+        store.write_profile("SSB", {"shares_out": 120})
+        store.write_fundamentals(pd.DataFrame([{"symbol": "SSB", "year": 2025,
+                                                "net_income_parent": 15}]), "live")
+    expected = {"fundamentals": 1, "fundamentals_q": 1, "companies": 1}
+    assert history.restore_financial_archive(warehouse) == expected
+    assert history.restore_financial_archive(warehouse) == dict.fromkeys(expected, 0)
+    with Store(warehouse) as store:
+        assert store.fundamentals("SSB").iloc[-1]["net_income_parent"] == 15
+        assert store.quarterly("SSB").iloc[-1]["quarter"] == 3
+        assert store.company("SSB")["model"] == "bank"
+        assert store.company("SSB")["shares_out"] == 120
+    files["fundamentals.csv"] += "\nSSB,2026,111,11"
+    files["companies.csv"] = "symbol,exchange\nSSB,HOSE"
+    with pytest.raises(ValueError, match="companies.csv"):
+        history.restore_financial_archive(warehouse)
+    with Store(warehouse) as store:
+        assert store.latest_period("SSB", False)[0] == 2025

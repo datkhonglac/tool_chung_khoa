@@ -21,6 +21,7 @@ from __future__ import annotations
 import io
 import subprocess
 from pathlib import Path
+from urllib.request import urlopen
 
 import pandas as pd
 
@@ -93,6 +94,82 @@ def _missing(df: pd.DataFrame, have: pd.DataFrame, keys: list[str]) -> pd.DataFr
     return df[mask]
 
 
+def _restore_financials(store, frames: dict) -> dict[str, int]:
+    """Bổ sung các kỳ thiếu và thông tin doanh nghiệp trong cùng một giao dịch."""
+    from vnsa.data.store import COMPANY_COLUMNS, FIELDS
+
+    counts = dict.fromkeys(("fundamentals", "fundamentals_q", "companies"), 0)
+    con = store.con
+    con.execute("BEGIN")
+    try:
+        for table, keys in (("fundamentals", ["symbol", "year"]),
+                            ("fundamentals_q", ["symbol", "year", "quarter"])):
+            df = frames.get(table)
+            if df is None or df.empty:
+                continue
+            cols = [*keys, *FIELDS, "source"]
+            incoming = df.drop_duplicates(keys).reindex(columns=cols).copy()
+            incoming["source"] = incoming["source"].astype("string").fillna("lịch sử")
+            names = ", ".join(cols)
+            con.register("archive_rows", incoming)
+            added = con.execute(
+                f"INSERT INTO {table} ({names}, loaded_at) "
+                f"SELECT {names}, TIMESTAMP '2000-01-01' FROM archive_rows "
+                "ON CONFLICT DO NOTHING RETURNING symbol").fetchall()
+            counts[table] = len(added)
+
+        parts = [x for x in (frames.get("companies"), companies_from_screen(frames.get("screen")))
+                 if x is not None and not x.empty and "exchange" in x]
+        if parts:
+            cols = [*COMPANY_COLUMNS, "shares_out"]
+            companies = (pd.concat(parts, ignore_index=True).dropna(subset=["symbol", "exchange"])
+                         .reindex(columns=cols))
+            companies = companies.astype({c: "string" for c in COMPANY_COLUMNS})
+            companies["symbol"] = companies["symbol"].str.upper()
+            con.register("archive_companies", companies.drop_duplicates("symbol"))
+            # Một mã có thể đã có sàn nhưng vẫn thiếu ngành và mô hình định giá.
+            updates = [f"{c} = coalesce(companies.{c}, excluded.{c})" for c in cols[1:]
+                       if c != "model"]
+            missing = [f"(companies.{c} IS NULL AND excluded.{c} IS NOT NULL)" for c in cols[1:]]
+            provisional = ("(companies.model = 'general' AND companies.industry IS NULL "
+                           "AND excluded.model IN ('bank', 'insurance', 'securities'))")
+            updates.append(f"model = CASE WHEN {provisional} THEN excluded.model "
+                           "ELSE coalesce(companies.model, excluded.model) END")
+            names = ", ".join(cols)
+            changed = con.execute(
+                f"INSERT INTO companies ({names}, source) SELECT {names}, 'lịch sử' "
+                f"FROM archive_companies ON CONFLICT (symbol) DO UPDATE SET {', '.join(updates)} "
+                f"WHERE {' OR '.join([*missing, provisional])} RETURNING symbol").fetchall()
+            counts["companies"] = len(changed)
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    finally:
+        con.unregister("archive_rows")
+        con.unregister("archive_companies")
+    return counts
+
+
+def restore_financial_archive(warehouse: str | Path) -> dict[str, int]:
+    """Nạp BCTC năm, quý và ngành từ nhánh signals vào kho của ứng dụng Streamlit."""
+    from vnsa.data.store import Store
+
+    root = "https://raw.githubusercontent.com/datkhonglac/tool_chung_khoa/signals/history/"
+    frames = {}
+    required = {"fundamentals": {"symbol", "year", "equity", "net_income_parent"},
+                "fundamentals_q": {"symbol", "year", "quarter", "equity", "net_income_parent"},
+                "companies": {"symbol", "exchange", "model"}}
+    for table, columns in required.items():
+        with urlopen(root + FILES[table], timeout=12) as response:
+            frame = pd.read_csv(io.BytesIO(response.read()))
+        if frame.empty or not columns.issubset(frame.columns):
+            raise ValueError(f"Bản lưu {FILES[table]} trống hoặc thiếu cột.")
+        frames[table] = frame
+    with Store(warehouse) as store:
+        return _restore_financials(store, frames)
+
+
 def import_history(src: str | Path | None = None, git_ref: str | None = None) -> dict[str, int]:
     """Nạp lịch sử vào kho từ thư mục `src` hoặc nhánh Git `git_ref`; chỉ thêm dòng kho chưa có.
     BCTC nạp vào được đánh dấu "tải từ lâu" để lần phân tích sau vẫn tải số mới từ nguồn.
@@ -112,36 +189,7 @@ def import_history(src: str | Path | None = None, git_ref: str | None = None) ->
             sig = frames["signals"].assign(as_of=lambda x: pd.to_datetime(x["as_of"]))
             have = store.signals().assign(as_of=lambda x: pd.to_datetime(x["as_of"]))
             counts["signals"] = store.write_signals(_missing(sig, have, ["as_of", "symbol"]))
-        for name, keys, have, write in (
-                ("fundamentals", ["symbol", "year"], store.all_fundamentals(),
-                 store.write_fundamentals),
-                ("fundamentals_q", ["symbol", "year", "quarter"], store.all_quarterly(),
-                 store.write_quarterly)):
-            df = frames[name]
-            if df is None or df.empty:
-                continue
-            new = _missing(df, have, keys)
-            if "source" not in new:
-                new = new.assign(source="lịch sử")
-            for src_name, part in new.groupby(new["source"].fillna("lịch sử")):
-                write(part, str(src_name))
-            store.mark_stale(name, new[keys])
-            counts[name] = len(new)
-        # danh sách niêm yết: companies.csv trước, bổ sung từ screen.csv; chỉ thêm mã kho chưa có sàn
-        parts = [x for x in (frames["companies"], companies_from_screen(frames["screen"]))
-                 if x is not None and len(x) and "exchange" in x]
-        comp = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
-        if len(comp):
-            comp = comp.dropna(subset=["exchange"]).drop_duplicates("symbol")
-            have = store.companies()
-            have = set(have.loc[have["exchange"].notna(), "symbol"]) if len(have) else set()
-            new = comp[~comp["symbol"].str.upper().isin(have)]
-            if len(new):
-                counts["companies"] = store.write_companies(new, "lịch sử")
-                if "shares_out" in new:
-                    for sym, n in new.dropna(subset=["shares_out"])[["symbol", "shares_out"]] \
-                            .itertuples(index=False):
-                        store.write_profile(sym, {"shares_out": float(n)}, stamp=False)
+        counts.update(_restore_financials(store, frames))
         # lượt sàng lọc: nạp nguyên lượt (ngày) kho chưa có, hoặc thay lượt cùng ngày nhưng chạy
         # nông hơn (vd. máy chỉ chạy --stage liquidity, GitHub chạy đủ 4 tầng cùng phiên)
         depth = store.screen_depth()
