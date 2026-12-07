@@ -1,0 +1,1627 @@
+{
+ "day": "2026-12-07",
+ "prev_day": "2026-12-04",
+ "universe": [
+  "ACV",
+  "DGC",
+  "FPT",
+  "GMD",
+  "HPG",
+  "MBB",
+  "MWG",
+  "SSI",
+  "TCB",
+  "TNG",
+  "VCB",
+  "VNM"
+ ],
+ "observed": "2026-12-08T06:19:55.214560+07:00",
+ "open_time": "2026-12-07T09:00:00+07:00",
+ "index": 1658.0,
+ "quotes": {
+  "ACV": {
+   "open": 36000.0,
+   "close": 35100.0,
+   "raw_close": 35100.0,
+   "raw_open": 36000.0,
+   "volume": 216200.0,
+   "anchor": 35700.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 35700.0,
+   "adv": 17795601000.0,
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "band": 0.15,
+   "signal": true,
+   "ta": 15.193148994766643,
+   "fa": 71.40424344982351,
+   "fair": 56667.814021560494,
+   "macro": 0.22851032449257191,
+   "market": 0.07093730754242987,
+   "driver": "Khách quốc tế so cùng kỳ · khách quốc tế tăng: phí sân bay tăng",
+   "roe": 0.16660075479048456,
+   "rsi": 30.055312380667218,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:19:00.528085",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "DGC": {
+   "open": 33200.0,
+   "close": 33800.0,
+   "raw_close": 33800.0,
+   "raw_open": 33200.0,
+   "volume": 747100.0,
+   "anchor": 33200.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 33200.0,
+   "adv": 16579016250.0,
+   "sector": "Hoá chất, phân bón",
+   "band": 0.07,
+   "signal": true,
+   "ta": 65.6945719836276,
+   "fa": 76.7637344159908,
+   "fair": 49103.95814225185,
+   "macro": -0.22599533297578706,
+   "market": 0.07093730754242987,
+   "driver": "Đá phốt phát · giá phốt phát tăng (đại diện cho phốt pho vàng)",
+   "roe": 0.2107060292609305,
+   "rsi": 59.849210299212906,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:17:50.376477",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "FPT": {
+   "open": 46800.0,
+   "close": 47250.0,
+   "raw_close": 47250.0,
+   "raw_open": 46800.0,
+   "volume": 11991700.0,
+   "anchor": 46800.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 46800.0,
+   "adv": 589818629000.0,
+   "sector": "Công nghệ",
+   "band": 0.07,
+   "signal": true,
+   "ta": 23.056968406015553,
+   "fa": 92.21308394794848,
+   "fair": 81718.51117063209,
+   "macro": 0.028446703023888707,
+   "market": 0.07093730754242987,
+   "driver": "Lợi suất TPCP Mỹ 10 năm · lãi suất Mỹ cao: khách hàng cắt chi CNTT",
+   "roe": 0.2829368545156183,
+   "rsi": 46.113936812031106,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:17:03.614379",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "GMD": {
+   "open": 47900.0,
+   "close": 49050.0,
+   "raw_close": 49050.0,
+   "raw_open": 47900.0,
+   "volume": 773700.0,
+   "anchor": 48450.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 48450.0,
+   "adv": 124304305000.0,
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "band": 0.07,
+   "signal": true,
+   "ta": 19.288238783526328,
+   "fa": 63.878029811075415,
+   "fair": 65059.70492156882,
+   "macro": null,
+   "market": 0.07093730754242987,
+   "driver": null,
+   "roe": 0.1375792900586566,
+   "rsi": 38.576477567052656,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:19:21.100346",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "HPG": {
+   "open": 20000.0,
+   "close": 20100.0,
+   "raw_close": 20100.0,
+   "raw_open": 20000.0,
+   "volume": 11587900.0,
+   "anchor": 20000.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 20000.0,
+   "adv": 303165314750.0,
+   "sector": "Tài nguyên Cơ bản",
+   "band": 0.07,
+   "signal": true,
+   "ta": 25.859292031272716,
+   "fa": 75.94329067686677,
+   "fair": 31380.40342900258,
+   "macro": null,
+   "market": 0.07093730754242987,
+   "driver": null,
+   "roe": 0.12690592782160887,
+   "rsi": 43.18637295566812,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:17:17.630869",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "MBB": {
+   "open": 18300.0,
+   "close": 18450.0,
+   "raw_close": 18450.0,
+   "raw_open": 18300.0,
+   "volume": 7541500.0,
+   "anchor": 18500.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 18500.0,
+   "adv": 201702418500.0,
+   "sector": "Ngân hàng",
+   "band": 0.07,
+   "signal": true,
+   "ta": 32.87654016683214,
+   "fa": 83.82676267042193,
+   "fair": 26795.119316980476,
+   "macro": -0.16999999999999993,
+   "market": 0.07093730754242987,
+   "driver": "GDP so cùng kỳ · kinh tế tốt: nợ xấu giảm",
+   "roe": 0.2157115251682553,
+   "rsi": 43.96605601000509,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:18:36.789328",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "MWG": {
+   "open": 69000.0,
+   "close": 68700.0,
+   "raw_close": 68700.0,
+   "raw_open": 69000.0,
+   "volume": 1947800.0,
+   "anchor": 69100.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 69100.0,
+   "adv": 171630842500.0,
+   "sector": "Bán lẻ",
+   "band": 0.07,
+   "signal": true,
+   "ta": 20.89020248233234,
+   "fa": 84.84441238998278,
+   "fair": 105913.42197639796,
+   "macro": 0.642,
+   "market": 0.07093730754242987,
+   "driver": "Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tổng mức bán lẻ tăng",
+   "roe": 0.23306967479696225,
+   "rsi": 40.04397168887411,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:17:27.397965",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "SSI": {
+   "open": 18850.0,
+   "close": 18600.0,
+   "raw_close": 18600.0,
+   "raw_open": 18850.0,
+   "volume": 11406600.0,
+   "anchor": 18800.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 18800.0,
+   "adv": 311762071250.0,
+   "sector": "Chứng khoán",
+   "band": 0.07,
+   "signal": true,
+   "ta": 14.81032358802306,
+   "fa": 55.93152762451098,
+   "fair": 17232.94471505896,
+   "macro": 0.04538160900184098,
+   "market": 0.07093730754242987,
+   "driver": "Lợi suất TPCP Mỹ 10 năm · lợi suất Mỹ tăng: vốn ngoại rút",
+   "roe": 0.14011051835866853,
+   "rsi": 36.32285438714098,
+   "blocked": "",
+   "stock_rating": "KÉM KHẢ QUAN",
+   "zone": "CHỜ GIÁ",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:18:48.602195",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "TCB": {
+   "open": 21100.0,
+   "close": 21100.0,
+   "raw_close": 21100.0,
+   "raw_open": 21100.0,
+   "volume": 8736400.0,
+   "anchor": 21400.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 21400.0,
+   "adv": 269529416750.0,
+   "sector": "Ngân hàng",
+   "band": 0.07,
+   "signal": true,
+   "ta": 45.14993676211305,
+   "fa": 85.6814532654495,
+   "fair": 31576.369387592746,
+   "macro": -0.16999999999999993,
+   "market": 0.07093730754242987,
+   "driver": "GDP so cùng kỳ · kinh tế tốt: nợ xấu giảm",
+   "roe": 0.1603368836852298,
+   "rsi": 48.81223487093519,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:18:21.274507",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "TNG": {
+   "open": 15900.0,
+   "close": 15700.0,
+   "raw_close": 15700.0,
+   "raw_open": 15900.0,
+   "volume": 188400.0,
+   "anchor": 15900.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 15900.0,
+   "adv": 8109105500.0,
+   "sector": "Hàng cá nhân & Gia dụng",
+   "band": 0.1,
+   "signal": true,
+   "ta": 29.863467105904896,
+   "fa": 60.735578888806934,
+   "fair": 16932.020269138768,
+   "macro": null,
+   "market": 0.07093730754242987,
+   "driver": null,
+   "roe": 0.20185539333714275,
+   "rsi": 36.9488012689695,
+   "blocked": "",
+   "stock_rating": "NẮM GIỮ",
+   "zone": "CHỜ GIÁ",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:19:09.482626",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "VCB": {
+   "open": 49900.0,
+   "close": 49650.0,
+   "raw_close": 49650.0,
+   "raw_open": 49900.0,
+   "volume": 3345600.0,
+   "anchor": 49800.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 49800.0,
+   "adv": 192060752000.0,
+   "sector": "Ngân hàng",
+   "band": 0.07,
+   "signal": true,
+   "ta": 23.13943574374662,
+   "fa": 76.7197937851387,
+   "fair": 58099.23973336101,
+   "macro": -0.16999999999999993,
+   "market": 0.07093730754242987,
+   "driver": "GDP so cùng kỳ · kinh tế tốt: nợ xấu giảm",
+   "roe": 0.16727367395470402,
+   "rsi": 33.94610905289524,
+   "blocked": "",
+   "stock_rating": "KHẢ QUAN",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:18:04.940103",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  },
+  "VNM": {
+   "open": 54200.0,
+   "close": 55300.0,
+   "raw_close": 55300.0,
+   "raw_open": 54200.0,
+   "volume": 2186500.0,
+   "anchor": 54500.0,
+   "anchor_day": "2026-12-04",
+   "prev_close": 54500.0,
+   "adv": 139420788600.0,
+   "sector": "Thực phẩm, đồ uống",
+   "band": 0.07,
+   "signal": true,
+   "ta": 50.00799886988867,
+   "fa": 76.29183134430008,
+   "fair": 70471.64519399646,
+   "macro": 0.431841944333059,
+   "market": 0.07093730754242987,
+   "driver": "Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tiêu dùng tăng",
+   "roe": 0.2989064033481519,
+   "rsi": 58.34396518684184,
+   "blocked": "",
+   "stock_rating": "MUA",
+   "zone": "MUA TRONG VÙNG",
+   "source_params": "bcb2b1ef",
+   "recorded_at": "2026-12-07 23:17:38.619361",
+   "last_year": 2025,
+   "last_quarter": "Q3/2026"
+  }
+ },
+ "macro_periods": {
+  "us_10y": "2026-12-07 00:00:00",
+  "fed_funds": "2026-11-01 00:00:00",
+  "usd_index": "2026-12-07 00:00:00",
+  "brent": "2026-12-07 00:00:00",
+  "usd_jpy": "2026-12-08 00:00:00",
+  "us_apparel_retail": "2026-10-01 00:00:00",
+  "iron_ore": "2026-12-04 00:00:00",
+  "steel_hrc": "2026-12-07 00:00:00",
+  "cotton": "2026-12-07 00:00:00",
+  "sugar": "2026-12-07 00:00:00",
+  "coal": "2026-11-01 00:00:00",
+  "rubber": "2026-11-01 00:00:00",
+  "urea": "2026-11-01 00:00:00",
+  "dap": "2026-11-01 00:00:00",
+  "phosphate_rock": "2026-11-01 00:00:00",
+  "usd_vnd": "2026-12-08 00:00:00",
+  "jpy_vnd": "2026-12-08 00:00:00",
+  "vn_cpi_yoy": "2026-09-01 00:00:00",
+  "vn_credit_ytd": "2026-09-01 00:00:00",
+  "vn_retail_yoy": "2026-09-01 00:00:00",
+  "vn_exports_yoy": "2026-09-01 00:00:00",
+  "vn_iip_yoy": "2026-09-01 00:00:00",
+  "vn_pmi": "2026-09-01 00:00:00",
+  "vn_arrivals_yoy": "2026-09-01 00:00:00",
+  "vn_public_invest_yoy": "2026-09-01 00:00:00",
+  "vn_gdp_yoy": "2026-07-01 00:00:00"
+ },
+ "mode": "live",
+ "seq": 5,
+ "version": "paper-v1",
+ "policy": {
+  "capital": 100000000,
+  "interval": 5,
+  "max_drawdown": 0.15,
+  "max_stock": 0.2,
+  "max_sector": 0.35,
+  "max_names": 5,
+  "fee": 0.0015,
+  "tax": 0.001,
+  "slip": 0.001,
+  "lot": 100,
+  "participation": 0.01
+ },
+ "books": {
+  "fa": {
+   "nav": 103161750.0,
+   "cash": 16491750.0,
+   "positions": {
+    "FPT": {
+     "value": 18899999.999999996,
+     "basis": 18004900.0,
+     "sector": "Công nghệ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 92.21308394794848,
+      "ta": 8.382006138290429,
+      "fair": 81108.33864039648,
+      "macro": -0.1300118907267951,
+      "market": 0.04079771154919954
+     }
+    },
+    "TCB": {
+     "value": 18990000.0,
+     "basis": 18225450.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 85.6814532654495,
+      "ta": 29.359769178484747,
+      "fair": 31292.14101146304,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "MWG": {
+     "value": 13740000.0,
+     "basis": 13994900.0,
+     "sector": "Bán lẻ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 21.506141882793536,
+      "fair": 105659.94660532328,
+      "macro": 0.642,
+      "market": 0.04079771154919954
+     }
+    },
+    "MBB": {
+     "value": 14760000.000000002,
+     "basis": 14636500.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.08429283874284,
+      "ta": 13.748032905882974,
+      "fair": 26726.339637926263,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "DGC": {
+     "value": 20280000.0,
+     "basis": 18646500.0,
+     "sector": "Hoá chất, phân bón",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 10.592742119444692,
+      "fair": 47174.994429631006,
+      "macro": -0.06240250284271924,
+      "market": 0.04079771154919954
+     }
+    }
+   },
+   "settling": [],
+   "peak": 103161750.0,
+   "max_dd": 0.0,
+   "fees": 208250.0,
+   "realized": 0.0,
+   "traded": 83300000.0,
+   "fills": [],
+   "attribution": {
+    "FPT": 180000.0,
+    "TCB": -270000.0,
+    "MWG": -80000.0,
+    "MBB": -40000.0,
+    "DGC": 360000.0
+   },
+   "daily": 150000.0,
+   "hold_delta": 150000.0,
+   "orders": [
+    {
+     "symbol": "MWG",
+     "amount": 6892350.0,
+     "exit": false,
+     "capacity": 1716308425.0,
+     "sector": "Bán lẻ",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 20.89020248233234,
+      "fair": 105913.42197639796,
+      "macro": 0.642,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "HPG",
+     "amount": 20632350.0,
+     "exit": false,
+     "capacity": 3031653147.5,
+     "sector": "Tài nguyên Cơ bản",
+     "thesis": {
+      "fa": 75.94329067686677,
+      "ta": 25.859292031272716,
+      "fair": 31380.40342900258,
+      "macro": null,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "DGC",
+     "amount": -20280000.0,
+     "exit": true,
+     "capacity": 165790162.5,
+     "sector": "Hoá chất, phân bón",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 65.6945719836276,
+      "fair": 49103.95814225185,
+      "macro": -0.22599533297578706,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 209238.2103990238,
+    "sector": -306410.3624298465,
+    "stock": -85959.64966204707,
+    "unclassified": 333131.80169287114,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "fa",
+    "targets": {
+     "FPT": 0.2,
+     "TCB": 0.2,
+     "MWG": 0.2,
+     "MBB": 0.14999999999999997,
+     "HPG": 0.2
+    },
+    "scores": {
+     "ACV": 79.98297041487646,
+     "DGC": 82.3180088920088,
+     "FPT": 94.54915876356392,
+     "GMD": 69.50648932131169,
+     "HPG": 83.16030347380674,
+     "MBB": 87.24803357170262,
+     "MWG": 89.39108867298793,
+     "SSI": 51.947141458220514,
+     "TCB": 89.87232921130196,
+     "TNG": 59.86908408039179,
+     "VCB": 73.80913645525328,
+     "VNM": 76.63483087084538
+    },
+    "reasons": {
+     "FPT": "Hạng 1/12, điểm 94.5; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "TCB": "Hạng 2/12, điểm 89.9; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MWG": "Hạng 3/12, điểm 89.4; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MBB": "Hạng 4/12, điểm 87.2; mục tiêu 15.0% sau giới hạn vốn/ngành",
+     "HPG": "Hạng 5/12, điểm 83.2; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "DGC": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "ACV": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "VNM": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "VCB": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "GMD": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "TNG": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "SSI": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã"
+    }
+   }
+  },
+  "ta": {
+   "nav": 100000000,
+   "cash": 100000000,
+   "positions": {},
+   "settling": [],
+   "peak": 100000000,
+   "max_dd": 0.0,
+   "fees": 0.0,
+   "realized": 0.0,
+   "traded": 0.0,
+   "fills": [],
+   "attribution": {},
+   "daily": 0,
+   "hold_delta": 0.0,
+   "orders": [
+    {
+     "symbol": "DGC",
+     "amount": 20000000.0,
+     "exit": false,
+     "capacity": 165790162.5,
+     "sector": "Hoá chất, phân bón",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 65.6945719836276,
+      "fair": 49103.95814225185,
+      "macro": -0.22599533297578706,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "VNM",
+     "amount": 20000000.0,
+     "exit": false,
+     "capacity": 1394207886.0,
+     "sector": "Thực phẩm, đồ uống",
+     "thesis": {
+      "fa": 76.29183134430008,
+      "ta": 50.00799886988867,
+      "fair": 70471.64519399646,
+      "macro": 0.431841944333059,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 0.0,
+    "sector": 0.0,
+    "stock": 0.0,
+    "unclassified": 0.0,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "ta",
+    "targets": {
+     "DGC": 0.2,
+     "VNM": 0.2
+    },
+    "scores": {
+     "ACV": 15.193148994766643,
+     "DGC": 65.6945719836276,
+     "FPT": 23.056968406015553,
+     "GMD": 19.288238783526328,
+     "HPG": 25.859292031272716,
+     "MBB": 32.87654016683214,
+     "MWG": 20.89020248233234,
+     "SSI": 14.81032358802306,
+     "TCB": 45.14993676211305,
+     "TNG": 29.863467105904896,
+     "VCB": 23.13943574374662,
+     "VNM": 50.00799886988867
+    },
+    "reasons": {
+     "DGC": "Hạng 1/2, điểm 65.7; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "VNM": "Hạng 2/2, điểm 50.0; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "ACV": "Điểm dưới 50",
+     "FPT": "Điểm dưới 50",
+     "GMD": "Điểm dưới 50",
+     "HPG": "Điểm dưới 50",
+     "MBB": "Điểm dưới 50",
+     "MWG": "Điểm dưới 50",
+     "SSI": "Điểm dưới 50",
+     "TCB": "Điểm dưới 50",
+     "TNG": "Điểm dưới 50",
+     "VCB": "Điểm dưới 50"
+    }
+   }
+  },
+  "macro": {
+   "nav": 100425425.0,
+   "cash": 70095425.0,
+   "positions": {
+    "MWG": {
+     "value": 13740000.0,
+     "basis": 13994900.0,
+     "sector": "Bán lẻ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 21.506141882793536,
+      "fair": 105659.94660532328,
+      "macro": 0.642,
+      "market": 0.04079771154919954
+     }
+    },
+    "VNM": {
+     "value": 16590000.000000004,
+     "basis": 15909675.0,
+     "sector": "Thực phẩm, đồ uống",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.61549790819907,
+      "ta": 13.477821752543797,
+      "fair": 69695.1728408309,
+      "macro": 0.39586344680976476,
+      "market": 0.04079771154919954
+     }
+    }
+   },
+   "settling": [],
+   "peak": 100425425.0,
+   "max_dd": 0.0007981210235802338,
+   "fees": 74575.0,
+   "realized": 0.0,
+   "traded": 29830000.0,
+   "fills": [],
+   "attribution": {
+    "MWG": -80000.0,
+    "VNM": 240000.0
+   },
+   "daily": 160000.0,
+   "hold_delta": 160000.0,
+   "orders": [
+    {
+     "symbol": "VNM",
+     "amount": 3495084.9999999963,
+     "exit": false,
+     "capacity": 1394207886.0,
+     "sector": "Thực phẩm, đồ uống",
+     "thesis": {
+      "fa": 76.29183134430008,
+      "ta": 50.00799886988867,
+      "fair": 70471.64519399646,
+      "macro": 0.431841944333059,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "MWG",
+     "amount": 6345085.0,
+     "exit": false,
+     "capacity": 1716308425.0,
+     "sector": "Bán lẻ",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 20.89020248233234,
+      "fair": 105913.42197639796,
+      "macro": 0.642,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 72962.51511486995,
+    "sector": 0.0,
+    "stock": 0.0,
+    "unclassified": 87037.48488513069,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "macro",
+    "targets": {
+     "VNM": 0.2,
+     "MWG": 0.2
+    },
+    "scores": {
+     "ACV": 47.555806055670004,
+     "DGC": 46.79853494093573,
+     "FPT": 42.91272512764077,
+     "GMD": null,
+     "HPG": null,
+     "MBB": 38.91296205004964,
+     "MWG": 63.7370607446997,
+     "SSI": 41.031453391471345,
+     "TCB": 42.59498102863391,
+     "TNG": null,
+     "VCB": 35.99183072312398,
+     "VNM": 65.11686771262366
+    },
+    "reasons": {
+     "VNM": "Hạng 1/2, điểm 65.1; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MWG": "Hạng 2/2, điểm 63.7; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "ACV": "Điểm dưới 50",
+     "DGC": "Điểm dưới 50",
+     "FPT": "Điểm dưới 50",
+     "GMD": "Chưa đủ dữ liệu",
+     "HPG": "Chưa đủ dữ liệu",
+     "MBB": "Điểm dưới 50",
+     "SSI": "Điểm dưới 50",
+     "TCB": "Điểm dưới 50",
+     "TNG": "Chưa đủ dữ liệu",
+     "VCB": "Điểm dưới 50"
+    }
+   }
+  },
+  "blend": {
+   "nav": 102084962.5,
+   "cash": 15774962.5,
+   "positions": {
+    "MWG": {
+     "value": 13740000.0,
+     "basis": 13994900.0,
+     "sector": "Bán lẻ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 21.506141882793536,
+      "fair": 105659.94660532328,
+      "macro": 0.642,
+      "market": 0.04079771154919954
+     }
+    },
+    "TCB": {
+     "value": 18990000.0,
+     "basis": 18225450.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 85.6814532654495,
+      "ta": 29.359769178484747,
+      "fair": 31292.14101146304,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "HPG": {
+     "value": 18089999.999999996,
+     "basis": 18090112.5,
+     "sector": "Tài nguyên Cơ bản",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.06353596617062,
+      "ta": 17.290680648116364,
+      "fair": 31280.40342900258,
+      "macro": null,
+      "market": 0.04079771154919954
+     }
+    },
+    "FPT": {
+     "value": 18899999.999999996,
+     "basis": 18004900.0,
+     "sector": "Công nghệ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 92.21308394794848,
+      "ta": 8.382006138290429,
+      "fair": 81108.33864039648,
+      "macro": -0.1300118907267951,
+      "market": 0.04079771154919954
+     }
+    },
+    "VNM": {
+     "value": 16590000.000000004,
+     "basis": 15909675.0,
+     "sector": "Thực phẩm, đồ uống",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.61549790819907,
+      "ta": 13.477821752543797,
+      "fair": 69695.1728408309,
+      "macro": 0.39586344680976476,
+      "market": 0.04079771154919954
+     }
+    }
+   },
+   "settling": [],
+   "peak": 102084962.5,
+   "max_dd": 0.007073736456895574,
+   "fees": 210037.5,
+   "realized": 0.0,
+   "traded": 84015000.0,
+   "fills": [],
+   "attribution": {
+    "MWG": -80000.0,
+    "TCB": -270000.0,
+    "HPG": 90000.0,
+    "FPT": 180000.0,
+    "VNM": 240000.0
+   },
+   "daily": 160000.0,
+   "hold_delta": 160000.0,
+   "orders": [
+    {
+     "symbol": "DGC",
+     "amount": 20416992.5,
+     "exit": false,
+     "capacity": 165790162.5,
+     "sector": "Hoá chất, phân bón",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 65.6945719836276,
+      "fair": 49103.95814225185,
+      "macro": -0.22599533297578706,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "VNM",
+     "amount": 3826992.4999999963,
+     "exit": false,
+     "capacity": 1394207886.0,
+     "sector": "Thực phẩm, đồ uống",
+     "thesis": {
+      "fa": 76.29183134430008,
+      "ta": 50.00799886988867,
+      "fair": 70471.64519399646,
+      "macro": 0.431841944333059,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "MWG",
+     "amount": 6676992.5,
+     "exit": false,
+     "capacity": 1716308425.0,
+     "sector": "Bán lẻ",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 20.89020248233234,
+      "fair": 105913.42197639796,
+      "macro": 0.642,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "HPG",
+     "amount": -18089999.999999996,
+     "exit": true,
+     "capacity": 3031653147.5,
+     "sector": "Tài nguyên Cơ bản",
+     "thesis": {
+      "fa": 75.94329067686677,
+      "ta": 25.859292031272716,
+      "fair": 31380.40342900258,
+      "macro": null,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 208343.40991534793,
+    "sector": -173266.69349380044,
+    "stock": -143311.29925105753,
+    "unclassified": 268234.5828295091,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "blend",
+    "targets": {
+     "DGC": 0.2,
+     "VNM": 0.2,
+     "TCB": 0.2,
+     "MWG": 0.2,
+     "FPT": 0.2
+    },
+    "scores": {
+     "ACV": 54.0239784280411,
+     "DGC": 68.05396458971666,
+     "FPT": 61.01833115672888,
+     "GMD": 47.88778343042037,
+     "HPG": 58.54217426750685,
+     "MBB": 59.23946771072146,
+     "MWG": 64.18489458581115,
+     "SSI": 38.81442369371119,
+     "TCB": 64.75456980911808,
+     "TNG": 46.687470728527835,
+     "VCB": 49.46738104868103,
+     "VNM": 66.32404291599931
+    },
+    "reasons": {
+     "DGC": "Hạng 1/8, điểm 68.1; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "VNM": "Hạng 2/8, điểm 66.3; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "TCB": "Hạng 3/8, điểm 64.8; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MWG": "Hạng 4/8, điểm 64.2; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "FPT": "Hạng 5/8, điểm 61.0; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MBB": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "HPG": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "ACV": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "GMD": "Điểm dưới 50",
+     "SSI": "Điểm dưới 50",
+     "TNG": "Điểm dưới 50",
+     "VCB": "Điểm dưới 50"
+    }
+   }
+  },
+  "sector_cap": {
+   "nav": 101776250.0,
+   "cash": 24311250.0,
+   "positions": {
+    "MWG": {
+     "value": 13740000.0,
+     "basis": 13994900.0,
+     "sector": "Bán lẻ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 21.506141882793536,
+      "fair": 105659.94660532328,
+      "macro": 0.642,
+      "market": 0.04079771154919954
+     }
+    },
+    "TCB": {
+     "value": 16880000.0,
+     "basis": 16200400.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 85.6814532654495,
+      "ta": 29.359769178484747,
+      "fair": 31292.14101146304,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "HPG": {
+     "value": 16079999.999999994,
+     "basis": 16080100.0,
+     "sector": "Tài nguyên Cơ bản",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.06353596617062,
+      "ta": 17.290680648116364,
+      "fair": 31280.40342900258,
+      "macro": null,
+      "market": 0.04079771154919954
+     }
+    },
+    "FPT": {
+     "value": 14175000.0,
+     "basis": 13503675.0,
+     "sector": "Công nghệ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 92.21308394794848,
+      "ta": 8.382006138290429,
+      "fair": 81108.33864039648,
+      "macro": -0.1300118907267951,
+      "market": 0.04079771154919954
+     }
+    },
+    "VNM": {
+     "value": 16590000.000000004,
+     "basis": 15909675.0,
+     "sector": "Thực phẩm, đồ uống",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.61549790819907,
+      "ta": 13.477821752543797,
+      "fair": 69695.1728408309,
+      "macro": 0.39586344680976476,
+      "market": 0.04079771154919954
+     }
+    }
+   },
+   "settling": [],
+   "peak": 101776250.0,
+   "max_dd": 0.006300995606532411,
+   "fees": 188750.0,
+   "realized": 0.0,
+   "traded": 75500000.0,
+   "fills": [],
+   "attribution": {
+    "MWG": -80000.0,
+    "TCB": -240000.0,
+    "HPG": 80000.0,
+    "FPT": 135000.0,
+    "VNM": 240000.0
+   },
+   "daily": 135000.0,
+   "hold_delta": 135000.0,
+   "orders": [
+    {
+     "symbol": "DGC",
+     "amount": 17810843.75,
+     "exit": false,
+     "capacity": 165790162.5,
+     "sector": "Hoá chất, phân bón",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 65.6945719836276,
+      "fair": 49103.95814225185,
+      "macro": -0.22599533297578706,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "MWG",
+     "amount": 4070843.75,
+     "exit": false,
+     "capacity": 1716308425.0,
+     "sector": "Bán lẻ",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 20.89020248233234,
+      "fair": 105913.42197639796,
+      "macro": 0.642,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "FPT",
+     "amount": 3635843.75,
+     "exit": false,
+     "capacity": 5898186290.0,
+     "sector": "Công nghệ",
+     "thesis": {
+      "fa": 92.21308394794848,
+      "ta": 23.056968406015553,
+      "fair": 81718.51117063209,
+      "macro": 0.028446703023888707,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "HPG",
+     "amount": -16079999.999999994,
+     "exit": true,
+     "capacity": 3031653147.5,
+     "sector": "Tài nguyên Cơ bản",
+     "thesis": {
+      "fa": 75.94329067686677,
+      "ta": 25.859292031272716,
+      "fair": 31380.40342900258,
+      "macro": null,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 187013.30108826296,
+    "sector": -154014.83866115593,
+    "stock": -127387.82155649558,
+    "unclassified": 229389.3591293879,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "sector_cap",
+    "targets": {
+     "DGC": 0.175,
+     "VNM": 0.175,
+     "TCB": 0.175,
+     "MWG": 0.175,
+     "FPT": 0.175
+    },
+    "scores": {
+     "ACV": 54.0239784280411,
+     "DGC": 68.05396458971666,
+     "FPT": 61.01833115672888,
+     "GMD": 47.88778343042037,
+     "HPG": 58.54217426750685,
+     "MBB": 59.23946771072146,
+     "MWG": 64.18489458581115,
+     "SSI": 38.81442369371119,
+     "TCB": 64.75456980911808,
+     "TNG": 46.687470728527835,
+     "VCB": 49.46738104868103,
+     "VNM": 66.32404291599931
+    },
+    "reasons": {
+     "DGC": "Hạng 1/8, điểm 68.1; mục tiêu 17.5% sau giới hạn vốn/ngành",
+     "VNM": "Hạng 2/8, điểm 66.3; mục tiêu 17.5% sau giới hạn vốn/ngành",
+     "TCB": "Hạng 3/8, điểm 64.8; mục tiêu 17.5% sau giới hạn vốn/ngành",
+     "MWG": "Hạng 4/8, điểm 64.2; mục tiêu 17.5% sau giới hạn vốn/ngành",
+     "FPT": "Hạng 5/8, điểm 61.0; mục tiêu 17.5% sau giới hạn vốn/ngành",
+     "MBB": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "HPG": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "ACV": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "GMD": "Điểm dưới 50",
+     "SSI": "Điểm dưới 50",
+     "TNG": "Điểm dưới 50",
+     "VCB": "Điểm dưới 50"
+    }
+   }
+  },
+  "equal": {
+   "nav": 101251825.0,
+   "cash": 14516825.0,
+   "positions": {
+    "DGC": {
+     "value": 10140000.0,
+     "basis": 9323250.0,
+     "sector": "Hoá chất, phân bón",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 10.592742119444692,
+      "fair": 47174.994429631006,
+      "macro": -0.06240250284271924,
+      "market": 0.04079771154919954
+     }
+    },
+    "FPT": {
+     "value": 9449999.999999998,
+     "basis": 9002450.0,
+     "sector": "Công nghệ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 92.21308394794848,
+      "ta": 8.382006138290429,
+      "fair": 81108.33864039648,
+      "macro": -0.1300118907267951,
+      "market": 0.04079771154919954
+     }
+    },
+    "GMD": {
+     "value": 9810000.0,
+     "basis": 9934775.0,
+     "sector": "Hàng & Dịch vụ Công nghiệp",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 63.76960513200302,
+      "ta": 10.628184481337861,
+      "fair": 65284.70492156883,
+      "macro": null,
+      "market": 0.04079771154919954
+     }
+    },
+    "HPG": {
+     "value": 8039999.999999997,
+     "basis": 8040050.0,
+     "sector": "Tài nguyên Cơ bản",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.06353596617062,
+      "ta": 17.290680648116364,
+      "fair": 31280.40342900258,
+      "macro": null,
+      "market": 0.04079771154919954
+     }
+    },
+    "MBB": {
+     "value": 9224999.999999998,
+     "basis": 9147812.5,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.08429283874284,
+      "ta": 13.748032905882974,
+      "fair": 26726.339637926263,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "MWG": {
+     "value": 6870000.0,
+     "basis": 6997450.0,
+     "sector": "Bán lẻ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 21.506141882793536,
+      "fair": 105659.94660532328,
+      "macro": 0.642,
+      "market": 0.04079771154919954
+     }
+    },
+    "SSI": {
+     "value": 9300000.0,
+     "basis": 9649062.5,
+     "sector": "Chứng khoán",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 55.361362800962546,
+      "ta": 11.174646306382506,
+      "fair": 17311.253581065943,
+      "macro": -0.021136485995226134,
+      "market": 0.04079771154919954
+     }
+    },
+    "TCB": {
+     "value": 8440000.0,
+     "basis": 8100200.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 85.6814532654495,
+      "ta": 29.359769178484747,
+      "fair": 31292.14101146304,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "VCB": {
+     "value": 9930000.0,
+     "basis": 9984900.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.95189823079362,
+      "ta": 7.921720252529683,
+      "fair": 58029.442070325036,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "VNM": {
+     "value": 5530000.0,
+     "basis": 5303225.0,
+     "sector": "Thực phẩm, đồ uống",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.61549790819907,
+      "ta": 13.477821752543797,
+      "fair": 69695.1728408309,
+      "macro": 0.39586344680976476,
+      "market": 0.04079771154919954
+     }
+    }
+   },
+   "settling": [],
+   "peak": 101251825.0,
+   "max_dd": 0.003621684763100874,
+   "fees": 213175.0,
+   "realized": 0.0,
+   "traded": 85270000.0,
+   "fills": [],
+   "attribution": {
+    "DGC": 180000.0,
+    "FPT": 90000.0,
+    "GMD": 120000.0,
+    "HPG": 40000.0,
+    "MBB": -25000.0,
+    "MWG": -40000.0,
+    "SSI": -100000.0,
+    "TCB": -120000.0,
+    "VCB": -30000.0,
+    "VNM": 80000.0
+   },
+   "daily": 195000.0,
+   "hold_delta": 195000.0,
+   "orders": [
+    {
+     "symbol": "ACV",
+     "amount": 8437652.083333332,
+     "exit": false,
+     "capacity": 177956010.0,
+     "sector": "Hàng & Dịch vụ Công nghiệp",
+     "thesis": {
+      "fa": 71.40424344982351,
+      "ta": 15.193148994766643,
+      "fair": 56667.814021560494,
+      "macro": 0.22851032449257191,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "TNG",
+     "amount": 8437652.083333332,
+     "exit": false,
+     "capacity": 81091055.0,
+     "sector": "Hàng cá nhân & Gia dụng",
+     "thesis": {
+      "fa": 60.735578888806934,
+      "ta": 29.863467105904896,
+      "fair": 16932.020269138768,
+      "macro": null,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "VNM",
+     "amount": 2907652.0833333246,
+     "exit": false,
+     "capacity": 1394207886.0,
+     "sector": "Thực phẩm, đồ uống",
+     "thesis": {
+      "fa": 76.29183134430008,
+      "ta": 50.00799886988867,
+      "fair": 70471.64519399646,
+      "macro": 0.431841944333059,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 209286.577992736,
+    "sector": -294686.97371416504,
+    "stock": 149094.47069119386,
+    "unclassified": 131305.92503023427,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "equal",
+    "targets": {
+     "ACV": 0.08333333333333333,
+     "DGC": 0.08333333333333333,
+     "FPT": 0.08333333333333333,
+     "GMD": 0.08333333333333333,
+     "HPG": 0.08333333333333333,
+     "MBB": 0.08333333333333333,
+     "MWG": 0.08333333333333333,
+     "SSI": 0.08333333333333333,
+     "TCB": 0.08333333333333333,
+     "TNG": 0.08333333333333333,
+     "VCB": 0.08333333333333333,
+     "VNM": 0.08333333333333325
+    },
+    "scores": {
+     "ACV": 50.0,
+     "DGC": 50.0,
+     "FPT": 50.0,
+     "GMD": 50.0,
+     "HPG": 50.0,
+     "MBB": 50.0,
+     "MWG": 50.0,
+     "SSI": 50.0,
+     "TCB": 50.0,
+     "TNG": 50.0,
+     "VCB": 50.0,
+     "VNM": 50.0
+    },
+    "reasons": {
+     "ACV": "Chia đều các mã đủ điều kiện",
+     "DGC": "Chia đều các mã đủ điều kiện",
+     "FPT": "Chia đều các mã đủ điều kiện",
+     "GMD": "Chia đều các mã đủ điều kiện",
+     "HPG": "Chia đều các mã đủ điều kiện",
+     "MBB": "Chia đều các mã đủ điều kiện",
+     "MWG": "Chia đều các mã đủ điều kiện",
+     "SSI": "Chia đều các mã đủ điều kiện",
+     "TCB": "Chia đều các mã đủ điều kiện",
+     "TNG": "Chia đều các mã đủ điều kiện",
+     "VCB": "Chia đều các mã đủ điều kiện",
+     "VNM": "Chia đều các mã đủ điều kiện"
+    }
+   }
+  },
+  "adaptive": {
+   "nav": 102084962.5,
+   "cash": 15774962.5,
+   "positions": {
+    "MWG": {
+     "value": 13740000.0,
+     "basis": 13994900.0,
+     "sector": "Bán lẻ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 21.506141882793536,
+      "fair": 105659.94660532328,
+      "macro": 0.642,
+      "market": 0.04079771154919954
+     }
+    },
+    "TCB": {
+     "value": 18990000.0,
+     "basis": 18225450.0,
+     "sector": "Ngân hàng",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 85.6814532654495,
+      "ta": 29.359769178484747,
+      "fair": 31292.14101146304,
+      "macro": -0.16999999999999993,
+      "market": 0.04079771154919954
+     }
+    },
+    "HPG": {
+     "value": 18089999.999999996,
+     "basis": 18090112.5,
+     "sector": "Tài nguyên Cơ bản",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.06353596617062,
+      "ta": 17.290680648116364,
+      "fair": 31280.40342900258,
+      "macro": null,
+      "market": 0.04079771154919954
+     }
+    },
+    "FPT": {
+     "value": 18899999.999999996,
+     "basis": 18004900.0,
+     "sector": "Công nghệ",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 92.21308394794848,
+      "ta": 8.382006138290429,
+      "fair": 81108.33864039648,
+      "macro": -0.1300118907267951,
+      "market": 0.04079771154919954
+     }
+    },
+    "VNM": {
+     "value": 16590000.000000004,
+     "basis": 15909675.0,
+     "sector": "Thực phẩm, đồ uống",
+     "mark": "2026-12-07",
+     "thesis": {
+      "fa": 76.61549790819907,
+      "ta": 13.477821752543797,
+      "fair": 69695.1728408309,
+      "macro": 0.39586344680976476,
+      "market": 0.04079771154919954
+     }
+    }
+   },
+   "settling": [],
+   "peak": 102084962.5,
+   "max_dd": 0.007073736456895574,
+   "fees": 210037.5,
+   "realized": 0.0,
+   "traded": 84015000.0,
+   "fills": [],
+   "attribution": {
+    "MWG": -80000.0,
+    "TCB": -270000.0,
+    "HPG": 90000.0,
+    "FPT": 180000.0,
+    "VNM": 240000.0
+   },
+   "daily": 160000.0,
+   "hold_delta": 160000.0,
+   "orders": [
+    {
+     "symbol": "DGC",
+     "amount": 20416992.5,
+     "exit": false,
+     "capacity": 165790162.5,
+     "sector": "Hoá chất, phân bón",
+     "thesis": {
+      "fa": 76.7637344159908,
+      "ta": 65.6945719836276,
+      "fair": 49103.95814225185,
+      "macro": -0.22599533297578706,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "VNM",
+     "amount": 3826992.4999999963,
+     "exit": false,
+     "capacity": 1394207886.0,
+     "sector": "Thực phẩm, đồ uống",
+     "thesis": {
+      "fa": 76.29183134430008,
+      "ta": 50.00799886988867,
+      "fair": 70471.64519399646,
+      "macro": 0.431841944333059,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "MWG",
+     "amount": 6676992.5,
+     "exit": false,
+     "capacity": 1716308425.0,
+     "sector": "Bán lẻ",
+     "thesis": {
+      "fa": 84.84441238998278,
+      "ta": 20.89020248233234,
+      "fair": 105913.42197639796,
+      "macro": 0.642,
+      "market": 0.07093730754242987
+     }
+    },
+    {
+     "symbol": "HPG",
+     "amount": -18089999.999999996,
+     "exit": true,
+     "capacity": 3031653147.5,
+     "sector": "Tài nguyên Cơ bản",
+     "thesis": {
+      "fa": 75.94329067686677,
+      "ta": 25.859292031272716,
+      "fair": 31380.40342900258,
+      "macro": null,
+      "market": 0.07093730754242987
+     }
+    }
+   ],
+   "effects": {
+    "market": 208343.40991534793,
+    "sector": -173266.69349380044,
+    "stock": -143311.29925105753,
+    "unclassified": 268234.5828295091,
+    "trading": 0.0
+   },
+   "decision": {
+    "strategy": "blend",
+    "targets": {
+     "DGC": 0.2,
+     "VNM": 0.2,
+     "TCB": 0.2,
+     "MWG": 0.2,
+     "FPT": 0.2
+    },
+    "scores": {
+     "ACV": 54.0239784280411,
+     "DGC": 68.05396458971666,
+     "FPT": 61.01833115672888,
+     "GMD": 47.88778343042037,
+     "HPG": 58.54217426750685,
+     "MBB": 59.23946771072146,
+     "MWG": 64.18489458581115,
+     "SSI": 38.81442369371119,
+     "TCB": 64.75456980911808,
+     "TNG": 46.687470728527835,
+     "VCB": 49.46738104868103,
+     "VNM": 66.32404291599931
+    },
+    "reasons": {
+     "DGC": "Hạng 1/8, điểm 68.1; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "VNM": "Hạng 2/8, điểm 66.3; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "TCB": "Hạng 3/8, điểm 64.8; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MWG": "Hạng 4/8, điểm 64.2; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "FPT": "Hạng 5/8, điểm 61.0; mục tiêu 20.0% sau giới hạn vốn/ngành",
+     "MBB": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "HPG": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "ACV": "Sau các mã ưu tiên; đã chạm giới hạn ngành, vốn hoặc số mã",
+     "GMD": "Điểm dưới 50",
+     "SSI": "Điểm dưới 50",
+     "TNG": "Điểm dưới 50",
+     "VCB": "Điểm dưới 50"
+    }
+   }
+  }
+ },
+ "chosen": "blend",
+ "benchmark_base": 1654.0,
+ "learning": {
+  "reason": "Đang quan sát 5/60 kỳ",
+  "metrics": {}
+ },
+ "next_review": 10
+}
