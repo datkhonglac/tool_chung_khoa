@@ -1,4 +1,4 @@
-Đã lưu 372 khuyến nghị (bảng signals, bản sao signals.csv).
+Đã lưu 384 khuyến nghị (bảng signals, bản sao signals.csv).
 
   Kỳ KN         Mẫu  Lãi/lỗ TB  Vượt VNI  Thắng  Chạm MT trước  Khớp vùng  Lãi từ vùng
    5 BÁN          7      -5.1%     -4.6%     0%           100%         0%            —
