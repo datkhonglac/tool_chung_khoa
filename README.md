@@ -1,31 +1,30 @@
-# Danh mục mô phỏng · 2026-12-09
+# Danh mục mô phỏng · 2026-12-10
 
 Vốn ban đầu mỗi danh mục 100.000.000đ. VN-Index từ đầu +1.09%.
 
 | Danh mục | NAV | Lãi/lỗ ròng | Sụt vốn tối đa | Tiền khả dụng |
 |---|---:|---:|---:|---:|
-| Cơ bản | 103.549.200đ | +3.55% | 0.27% | 1.574.550đ |
-| Kỹ thuật | 99.911.650đ | -0.09% | 0.43% | 66.576.650đ |
-| Vĩ mô và ngành | 100.815.425đ | +0.82% | 0.08% | 70.095.425đ |
-| Kết hợp | 102.323.462đ | +2.32% | 0.71% | 2.341.462đ |
-| Kết hợp · giảm trần ngành | 102.018.375đ | +2.02% | 0.63% | 7.519.375đ |
-| Chia đều | 101.498.525đ | +1.50% | 1.30% | 1.163.525đ |
-| Danh mục đề xuất | 102.323.462đ | +2.32% | 0.71% | 2.341.462đ |
+| Cơ bản | 103.839.200đ | +3.84% | 0.27% | 21.604.200đ |
+| Kỹ thuật | 100.126.650đ | +0.13% | 0.43% | 66.576.650đ |
+| Vĩ mô và ngành | 100.585.425đ | +0.59% | 0.23% | 70.095.425đ |
+| Kết hợp | 102.793.462đ | +2.79% | 0.71% | 20.278.462đ |
+| Kết hợp · giảm trần ngành | 102.483.375đ | +2.48% | 0.63% | 23.463.375đ |
+| Chia đều | 101.533.525đ | +1.53% | 1.30% | 1.163.525đ |
+| Danh mục đề xuất | 102.793.462đ | +2.79% | 0.71% | 20.278.462đ |
 
 **Chiến lược đề xuất:** Kết hợp. Đang quan sát 5/60 kỳ.
 Kỳ hiện tại: Chưa tới kỳ cơ cấu.
 
 ## Danh mục đề xuất
 
-Đang giữ: DGC 13.1%, FPT 18.5%, MWG 13.8%, TCB 18.5%, VNM 16.2%.
-Lãi/lỗ kỳ này 630.000đ. Đã thực hiện lũy kế -153.113đ, chưa thực hiện 2.476.575đ. Phí, thuế và trượt giá lũy kế 306.538đ.
-Tiền bán chờ về 17.937.000đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 1.437.027đ, ngành -37.895đ, chọn mã trong ngành -113.319đ, phần thiếu đối chiếu -655.813đ, giao dịch 0đ.
-- FPT: đóng góp -180.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 23.85, vĩ mô ngành -0.13 → 0.02.
-- VNM: đóng góp 90.000đ.
-- TCB: đóng góp 180.000đ.
-- DGC: đóng góp 200.000đ.
-- MWG: đóng góp 340.000đ.
+Đang giữ: DGC 13.4%, FPT 18.8%, MWG 13.8%, TCB 18.4%, VNM 15.9%.
+Lãi/lỗ kỳ này 470.000đ. Đã thực hiện lũy kế -153.113đ, chưa thực hiện 2.946.575đ. Phí, thuế và trượt giá lũy kế 306.538đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 0đ, ngành -140.777đ, chọn mã trong ngành 140.777đ, phần thiếu đối chiếu 470.000đ, giao dịch 0đ.
+- VNM: đóng góp -210.000đ. Từ lần mua gần nhất: FA 76.62 → 76.41, TA 13.48 → 38.09, vĩ mô ngành 0.40 → 0.46.
+- MWG: đóng góp -20.000đ. Từ lần mua gần nhất: FA 84.84 → 84.69, TA 21.51 → 33.41, vĩ mô ngành 0.64 → 0.64.
+- DGC: đóng góp 340.000đ.
+- FPT: đóng góp 360.000đ.
 
 Mục tiêu chốt tại 2026-12-07:
 - DGC 20.0%: Hạng 1/8, điểm 68.1; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 77, TA 66, vĩ mô ngành -0.23, vĩ mô chung 0.07, giá/hợp lý 33800/49104đ · ROE năm 2025 21.1%, RSI14 60, Đá phốt phát · giá phốt phát tăng (đại diện cho phốt pho vàng).
@@ -44,15 +43,14 @@ Mục tiêu chốt tại 2026-12-07:
 
 ## Cơ bản
 
-Đang giữ: FPT 18.3%, HPG 7.7%, MBB 14.3%, MWG 20.5%, TCB 18.3%.
-Lãi/lỗ kỳ này 670.000đ. Đã thực hiện lũy kế 1.383.150đ, chưa thực hiện 2.166.050đ. Phí, thuế và trượt giá lũy kế 315.800đ.
-Tiền bán chờ về 20.029.650đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 1.434.556đ, ngành -67.702đ, chọn mã trong ngành -304.035đ, phần thiếu đối chiếu -392.818đ, giao dịch 0đ.
-- FPT: đóng góp -180.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 23.85, vĩ mô ngành -0.13 → 0.02.
-- MBB: đóng góp 40.000đ.
-- HPG: đóng góp 120.000đ.
-- TCB: đóng góp 180.000đ.
-- MWG: đóng góp 510.000đ.
+Đang giữ: FPT 18.6%, HPG 7.8%, MBB 14.1%, MWG 20.4%, TCB 18.2%.
+Lãi/lỗ kỳ này 290.000đ. Đã thực hiện lũy kế 1.383.150đ, chưa thực hiện 2.456.050đ. Phí, thuế và trượt giá lũy kế 315.800đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ -0đ.
+Phân rã kỳ này: thị trường 0đ, ngành -250.754đ, chọn mã trong ngành 130.754đ, phần thiếu đối chiếu 410.000đ, giao dịch -0đ.
+- MBB: đóng góp -120.000đ. Từ lần mua gần nhất: FA 84.08 → 83.93, TA 13.75 → 25.37, vĩ mô ngành -0.17 → -0.17.
+- MWG: đóng góp -30.000đ. Từ lần mua gần nhất: FA 84.84 → 84.69, TA 20.89 → 33.41, vĩ mô ngành 0.64 → 0.64.
+- HPG: đóng góp 80.000đ.
+- FPT: đóng góp 360.000đ.
 
 Mục tiêu chốt tại 2026-12-07:
 - FPT 20.0%: Hạng 1/12, điểm 94.5; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 92, TA 23, vĩ mô ngành 0.03, vĩ mô chung 0.07, giá/hợp lý 47250/81719đ · ROE năm 2025 28.3%, RSI14 46, Lợi suất TPCP Mỹ 10 năm · lãi suất Mỹ cao: khách hàng cắt chi CNTT.
@@ -64,12 +62,12 @@ Mục tiêu chốt tại 2026-12-07:
 
 ## Kỹ thuật
 
-Đang giữ: DGC 16.8%, VNM 16.6%.
-Lãi/lỗ kỳ này 340.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện -88.350đ. Phí, thuế và trượt giá lũy kế 83.350đ.
+Đang giữ: DGC 17.2%, VNM 16.3%.
+Lãi/lỗ kỳ này 215.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 126.650đ. Phí, thuế và trượt giá lũy kế 83.350đ.
 Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 582.383đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu -242.383đ, giao dịch 0đ.
-- VNM: đóng góp 90.000đ.
-- DGC: đóng góp 250.000đ.
+Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu 215.000đ, giao dịch 0đ.
+- VNM: đóng góp -210.000đ. Từ lần mua gần nhất: FA 76.29 → 76.41, TA 50.01 → 38.09, vĩ mô ngành 0.43 → 0.46.
+- DGC: đóng góp 425.000đ.
 
 Mục tiêu chốt tại 2026-12-07:
 - DGC 20.0%: Hạng 1/2, điểm 65.7; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 77, TA 66, vĩ mô ngành -0.23, vĩ mô chung 0.07, giá/hợp lý 33800/49104đ · ROE năm 2025 21.1%, RSI14 60, Đá phốt phát · giá phốt phát tăng (đại diện cho phốt pho vàng).
@@ -78,12 +76,12 @@ Mục tiêu chốt tại 2026-12-07:
 
 ## Vĩ mô và ngành
 
-Đang giữ: MWG 14.0%, VNM 16.4%.
-Lãi/lỗ kỳ này 430.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 815.425đ. Phí, thuế và trượt giá lũy kế 74.575đ.
+Đang giữ: MWG 14.1%, VNM 16.3%.
+Lãi/lỗ kỳ này -230.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 585.425đ. Phí, thuế và trượt giá lũy kế 74.575đ.
 Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 534.638đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu -104.638đ, giao dịch 0đ.
-- VNM: đóng góp 90.000đ.
-- MWG: đóng góp 340.000đ.
+Phân rã kỳ này: thị trường 0đ, ngành 0đ, chọn mã trong ngành 0đ, phần thiếu đối chiếu -230.000đ, giao dịch 0đ.
+- VNM: đóng góp -210.000đ. Từ lần mua gần nhất: FA 76.62 → 76.41, TA 13.48 → 38.09, vĩ mô ngành 0.40 → 0.46.
+- MWG: đóng góp -20.000đ. Từ lần mua gần nhất: FA 84.84 → 84.69, TA 21.51 → 33.41, vĩ mô ngành 0.64 → 0.64.
 
 Mục tiêu chốt tại 2026-12-07:
 - VNM 20.0%: Hạng 1/2, điểm 65.1; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 76, TA 50, vĩ mô ngành 0.43, vĩ mô chung 0.07, giá/hợp lý 55300/70472đ · ROE năm 2025 29.9%, RSI14 58, Bán lẻ hàng hoá, dịch vụ so cùng kỳ · tiêu dùng tăng.
@@ -92,15 +90,14 @@ Mục tiêu chốt tại 2026-12-07:
 
 ## Kết hợp
 
-Đang giữ: DGC 13.1%, FPT 18.5%, MWG 13.8%, TCB 18.5%, VNM 16.2%.
-Lãi/lỗ kỳ này 630.000đ. Đã thực hiện lũy kế -153.113đ, chưa thực hiện 2.476.575đ. Phí, thuế và trượt giá lũy kế 306.538đ.
-Tiền bán chờ về 17.937.000đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 1.437.027đ, ngành -37.895đ, chọn mã trong ngành -113.319đ, phần thiếu đối chiếu -655.813đ, giao dịch 0đ.
-- FPT: đóng góp -180.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 23.85, vĩ mô ngành -0.13 → 0.02.
-- VNM: đóng góp 90.000đ.
-- TCB: đóng góp 180.000đ.
-- DGC: đóng góp 200.000đ.
-- MWG: đóng góp 340.000đ.
+Đang giữ: DGC 13.4%, FPT 18.8%, MWG 13.8%, TCB 18.4%, VNM 15.9%.
+Lãi/lỗ kỳ này 470.000đ. Đã thực hiện lũy kế -153.113đ, chưa thực hiện 2.946.575đ. Phí, thuế và trượt giá lũy kế 306.538đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 0đ, ngành -140.777đ, chọn mã trong ngành 140.777đ, phần thiếu đối chiếu 470.000đ, giao dịch 0đ.
+- VNM: đóng góp -210.000đ. Từ lần mua gần nhất: FA 76.62 → 76.41, TA 13.48 → 38.09, vĩ mô ngành 0.40 → 0.46.
+- MWG: đóng góp -20.000đ. Từ lần mua gần nhất: FA 84.84 → 84.69, TA 21.51 → 33.41, vĩ mô ngành 0.64 → 0.64.
+- DGC: đóng góp 340.000đ.
+- FPT: đóng góp 360.000đ.
 
 Mục tiêu chốt tại 2026-12-07:
 - DGC 20.0%: Hạng 1/8, điểm 68.1; mục tiêu 20.0% sau giới hạn vốn/ngành. FA 77, TA 66, vĩ mô ngành -0.23, vĩ mô chung 0.07, giá/hợp lý 33800/49104đ · ROE năm 2025 21.1%, RSI14 60, Đá phốt phát · giá phốt phát tăng (đại diện cho phốt pho vàng).
@@ -112,15 +109,14 @@ Mục tiêu chốt tại 2026-12-07:
 
 ## Kết hợp · giảm trần ngành
 
-Đang giữ: DGC 16.4%, FPT 13.9%, MWG 13.9%, TCB 16.5%, VNM 16.2%.
-Lãi/lỗ kỳ này 705.000đ. Đã thực hiện lũy kế -136.100đ, chưa thực hiện 2.154.475đ. Phí, thuế và trượt giá lũy kế 286.625đ.
-Tiền bán chờ về 15.944.000đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 1.374.102đ, ngành -33.685đ, chọn mã trong ngành -100.728đ, phần thiếu đối chiếu -534.690đ, giao dịch 0đ.
-- FPT: đóng góp -135.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 23.85, vĩ mô ngành -0.13 → 0.02.
-- VNM: đóng góp 90.000đ.
-- TCB: đóng góp 160.000đ.
-- DGC: đóng góp 250.000đ.
-- MWG: đóng góp 340.000đ.
+Đang giữ: DGC 16.8%, FPT 14.1%, MWG 13.8%, TCB 16.4%, VNM 16.0%.
+Lãi/lỗ kỳ này 465.000đ. Đã thực hiện lũy kế -136.100đ, chưa thực hiện 2.619.475đ. Phí, thuế và trượt giá lũy kế 286.625đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
+Phân rã kỳ này: thị trường 0đ, ngành -125.135đ, chọn mã trong ngành 125.135đ, phần thiếu đối chiếu 465.000đ, giao dịch 0đ.
+- VNM: đóng góp -210.000đ. Từ lần mua gần nhất: FA 76.62 → 76.41, TA 13.48 → 38.09, vĩ mô ngành 0.40 → 0.46.
+- MWG: đóng góp -20.000đ. Từ lần mua gần nhất: FA 84.84 → 84.69, TA 21.51 → 33.41, vĩ mô ngành 0.64 → 0.64.
+- FPT: đóng góp 270.000đ.
+- DGC: đóng góp 425.000đ.
 
 Mục tiêu chốt tại 2026-12-07:
 - DGC 17.5%: Hạng 1/8, điểm 68.1; mục tiêu 17.5% sau giới hạn vốn/ngành. FA 77, TA 66, vĩ mô ngành -0.23, vĩ mô chung 0.07, giá/hợp lý 33800/49104đ · ROE năm 2025 21.1%, RSI14 60, Đá phốt phát · giá phốt phát tăng (đại diện cho phốt pho vàng).
@@ -132,22 +128,20 @@ Mục tiêu chốt tại 2026-12-07:
 
 ## Chia đều
 
-Đang giữ: ACV 7.0%, DGC 9.9%, FPT 9.3%, GMD 9.7%, HPG 7.9%, MBB 9.1%, MWG 7.0%, SSI 9.2%, TCB 8.3%, TNG 6.3%, VCB 9.7%, VNM 5.4%.
-Lãi/lỗ kỳ này 1.560.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 1.498.525đ. Phí, thuế và trượt giá lũy kế 246.475đ.
-Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ 0đ.
-Phân rã kỳ này: thị trường 1.743.442đ, ngành -118.809đ, chọn mã trong ngành 1.682đ, phần thiếu đối chiếu -66.315đ, giao dịch 0đ.
-- FPT: đóng góp -90.000đ. Từ lần mua gần nhất: FA 92.21 → 92.21, TA 8.38 → 23.85, vĩ mô ngành -0.13 → 0.02.
-- MBB: đóng góp 25.000đ.
-- VNM: đóng góp 30.000đ.
-- TCB: đóng góp 80.000đ.
-- GMD: đóng góp 100.000đ.
-- HPG: đóng góp 120.000đ.
-- ACV: đóng góp 120.000đ.
-- DGC: đóng góp 150.000đ.
-- MWG: đóng góp 170.000đ.
-- TNG: đóng góp 200.000đ.
-- SSI: đóng góp 325.000đ.
-- VCB: đóng góp 330.000đ.
+Đang giữ: ACV 6.9%, DGC 10.2%, FPT 9.5%, GMD 9.7%, HPG 8.0%, MBB 9.0%, MWG 7.0%, SSI 9.1%, TCB 8.3%, TNG 6.3%, VCB 9.6%, VNM 5.4%.
+Lãi/lỗ kỳ này 35.000đ. Đã thực hiện lũy kế 0đ, chưa thực hiện 1.533.525đ. Phí, thuế và trượt giá lũy kế 246.475đ.
+Tiền bán chờ về 0đ. Chênh lệch kỳ này so với giữ nguyên vị thế đầu kỳ -0đ.
+Phân rã kỳ này: thị trường 0đ, ngành -228.526đ, chọn mã trong ngành -6.474đ, phần thiếu đối chiếu 270.000đ, giao dịch -0đ.
+- VCB: đóng góp -140.000đ. Từ lần mua gần nhất: FA 76.95 → 77.24, TA 7.92 → 24.03, vĩ mô ngành -0.17 → -0.17.
+- SSI: đóng góp -125.000đ. Từ lần mua gần nhất: FA 55.36 → 56.23, TA 11.17 → 21.70, vĩ mô ngành -0.02 → 0.09.
+- MBB: đóng góp -75.000đ. Từ lần mua gần nhất: FA 84.08 → 83.93, TA 13.75 → 25.37, vĩ mô ngành -0.17 → -0.17.
+- VNM: đóng góp -70.000đ. Từ lần mua gần nhất: FA 76.62 → 76.41, TA 13.48 → 38.09, vĩ mô ngành 0.40 → 0.46.
+- TNG: đóng góp -40.000đ. Từ lần mua gần nhất: FA 60.74 → 60.64, TA 29.86 → 40.52.
+- ACV: đóng góp -20.000đ. Từ lần mua gần nhất: FA 71.40 → 71.40, TA 15.19 → 24.25, vĩ mô ngành 0.23 → 0.26.
+- MWG: đóng góp -10.000đ. Từ lần mua gần nhất: FA 84.84 → 84.69, TA 21.51 → 33.41, vĩ mô ngành 0.64 → 0.64.
+- HPG: đóng góp 80.000đ.
+- FPT: đóng góp 180.000đ.
+- DGC: đóng góp 255.000đ.
 
 Mục tiêu chốt tại 2026-12-07:
 - ACV 8.3%: Chia đều các mã đủ điều kiện. FA 71, TA 15, vĩ mô ngành 0.23, vĩ mô chung 0.07, giá/hợp lý 35100/56668đ · ROE năm 2025 16.7%, RSI14 30, Khách quốc tế so cùng kỳ · khách quốc tế tăng: phí sân bay tăng.
