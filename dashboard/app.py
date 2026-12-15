@@ -17,7 +17,8 @@ import duckdb
 import pandas as pd
 import streamlit as st
 
-from vnsa import analysis, history, market
+from vnsa import ai_chat, analysis, history, market
+from vnsa.chat_ui import render_chat
 from vnsa.config import path, settings
 from vnsa.data import autofetch
 from vnsa.data.providers import dnse
@@ -105,10 +106,12 @@ def recommendations(symbols: tuple[str, ...], stamp: int, warehouse: str):
 
 
 @st.cache_data(show_spinner=False, max_entries=128)
-def report_text(symbol: str, stamp: int, warehouse: str, analysis_day: str) -> str:
+def report_bundle(symbol: str, stamp: int, warehouse: str, analysis_day: str) -> tuple[str, str]:
     from vnsa.report.card import build_card, format_card
 
-    return format_card(build_card(analysis.assess(symbol)))
+    result = analysis.assess(symbol)
+    card = build_card(result)
+    return format_card(card), ai_chat.stock_context(result, card)
 
 
 @st.cache_data(show_spinner=False)
@@ -221,6 +224,7 @@ with st.sidebar:
 stamp = _stamp()
 if not stamp:
     dnse_check()
+    render_chat()
     st.info("Nhập mã (ví dụ FPT) ở thanh bên rồi bấm Lấy dữ liệu & phân tích để khởi tạo kho.  Chạy `python -m vnsa.cli fetch` và `python -m vnsa.cli "
              "fetch-bctc` (hoặc `python -m vnsa.cli load --sample` để thử) rồi tải lại trang.")
     st.stop()
@@ -228,6 +232,7 @@ if not stamp:
 available = analysis.symbols()
 if not available:
     dnse_check()
+    render_chat()
     st.info("Nhập mã tại thanh bên để tải dữ liệu đầu tiên.")
     st.stop()
 watch = [s for s in settings()["watchlist"]["symbols"] if s in available] or available
@@ -244,10 +249,10 @@ with st.sidebar:
     st.caption("Kết quả là sàng lọc theo quy tắc trong config/settings.toml, "
                "không phải lời khuyên đầu tư.")
 
-(tab_all, tab_ta, tab_fa, tab_val, tab_macro, tab_risk, tab_bt, tab_hist,
+(tab_all, tab_chat, tab_ta, tab_fa, tab_val, tab_macro, tab_risk, tab_bt, tab_hist,
  tab_screen, tab_pf) = st.tabs(
-    ["Tổng quan", "Kỹ thuật & kế hoạch", "Tài chính", "Định giá", "Vĩ mô", "Rủi ro", "Backtest",
-     "Lịch sử khuyến nghị", "Sàng lọc thị trường", "Danh mục"])
+    ["Tổng quan", "Trợ lý AI", "Kỹ thuật & kế hoạch", "Tài chính", "Định giá", "Vĩ mô",
+     "Rủi ro", "Backtest", "Lịch sử khuyến nghị", "Sàng lọc thị trường", "Danh mục"])
 
 with tab_all:
     st.subheader(f"Báo cáo nhanh {symbol}")
@@ -283,7 +288,8 @@ with tab_all:
     stamp = _stamp()
     try:
         with st.spinner("Đang phân tích..."):
-            st.code(report_text(symbol, stamp, warehouse, now.date().isoformat()), language=None)
+            text, _ = report_bundle(symbol, stamp, warehouse, now.date().isoformat())
+            st.code(text, language=None)
     except (analysis.DataMissing, ValueError) as e:
         st.warning(str(e))
     st.subheader("Khuyến nghị danh sách theo dõi")
@@ -304,6 +310,12 @@ with tab_all:
             })
     for e in errors:
         st.warning(e)
+
+with tab_chat:
+    def chat_context(selected):
+        return report_bundle(selected, stamp, warehouse, now.date().isoformat())[1]
+
+    render_chat(symbol, available, chat_context)
 
 try:
     data = load(symbol, stamp, warehouse)

@@ -13,6 +13,8 @@ def offline_close_refresh(monkeypatch):
     from vnsa.data import autofetch
     from vnsa import history
 
+    for name in ("OPENAI_API_KEY", "GEMINI_API_KEY", "AI_CHAT_PASSWORD"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(history, "restore_financial_archive", lambda warehouse: {})
 
     monkeypatch.setattr(autofetch, "refresh_close", lambda sym: autofetch.Step("giá", "skip", ""))
@@ -21,7 +23,7 @@ def offline_close_refresh(monkeypatch):
 def test_dashboard_renders_all_tabs_without_errors(warehouse):
     at = AppTest.from_file(APP, default_timeout=120).run()
     assert not at.exception, at.exception
-    assert len(at.tabs) == 10
+    assert len(at.tabs) == 11 and at.tabs[1].label == "Trợ lý AI"
     assert at.selectbox(key="symbol").options == ["DEMO_A", "DEMO_B", "DEMO_C"]
     labels = " | ".join(m.label for m in at.metric)
     for label in ("Điểm TA", "Điểm FA", "Giá trị DCF/cp", "Lợi nhuận/năm", "VaR 95% 1 ngày"):
@@ -330,3 +332,26 @@ def test_select_stock_outside_archive_retries_only_on_request(warehouse, monkeyp
     assert any(item.label == "Thu nhập thặng dư" for item in at.metric)
     assert not any("chưa có BCTC năm" in item.value for item in at.info)
     assert not any(item.key == "retry_symbol_statements" for item in at.button)
+
+
+def test_ai_tab_uses_current_report_and_streamlit_secrets(warehouse, monkeypatch):
+    from vnsa import ai_chat
+
+    calls = []
+
+    def answer(provider, question, context, history, limit):
+        calls.append((provider.name, question, context))
+        return "Dựa trên báo cáo đang xem."
+
+    monkeypatch.setattr(ai_chat, "ask", answer)
+    at = AppTest.from_file(APP, default_timeout=120)
+    at.secrets["OPENAI_API_KEY"] = "mock-key"
+    at.run()
+    assert not at.exception and not calls
+    at.chat_input[0].set_value("Vì sao xếp hạng như vậy?").run()
+    assert not at.exception and len(at.chat_message) == 2 and len(calls) == 1
+    name, question, context = calls[0]
+    assert name == "OpenAI" and question.startswith("Vì sao")
+    assert "DEMO_A" in context and "DEMO_B" not in context and "mock-key" not in context
+    assert "Giá trị nội tại" in context and "Căn cứ xếp hạng" in context
+    assert "KẾ HOẠCH GIAO DỊCH" not in context

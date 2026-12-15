@@ -595,15 +595,54 @@ streamlit run dashboard/app.py
 ```
 
 Codespaces tự mở cổng 8501 (tab **Ports** → biểu tượng 🌐 nếu trình duyệt chưa mở). Trên Windows:
-`pip install -e ".[dashboard]"` rồi chạy cùng lệnh, mở http://localhost:8501. Dashboard có 6 tab:
-tổng quan khuyến nghị, kỹ thuật & kế hoạch, tài chính, định giá (chỉnh g1/WACC), rủi ro (biểu đồ quạt
-Monte Carlo), backtest (thanh trượt ngưỡng). Ô **Mã bất kỳ** ở thanh bên tự tải dữ liệu cho mã mới.
+`pip install -e ".[dashboard]"` rồi chạy cùng lệnh, mở http://localhost:8501. Ô **Mã bất kỳ** ở thanh bên tự tải dữ liệu
+cho mã mới. Tab **Trợ lý AI** nằm cạnh **Tổng quan**.
 
 Để đọc trạng thái giao dịch từ DNSE, thêm hai khóa `DNSE_API_KEY` và `DNSE_API_SECRET` ở cấp
 cao nhất trong **Settings → Secrets** của ứng dụng Streamlit, hoặc đặt hai biến môi trường này
 khi chạy từ dòng lệnh. Trong **Sàng lọc thị trường**, bấm **Kiểm tra kết nối DNSE** để đọc thử
 trạng thái và ngày dữ liệu của HPG. Khi chạy đủ bốn tầng, tool kiểm tra những mã qua lọc
 thanh khoản. Nguồn DNSE ở bước này chỉ đọc dữ liệu thị trường.
+
+### Trợ lý AI trên Streamlit
+
+Chọn **Phân tích cổ phiếu → Trợ lý AI**. Nếu chưa cấu hình, ô hỏi sẽ tạm khoá.
+Những chức năng phân tích còn lại vẫn chạy. Trong **Settings → Secrets** của ứng dụng,
+giữ nguyên các khoá DNSE và thêm **một** trong hai dòng sau ở cấp cao nhất của TOML.
+Khi chạy trên máy cá nhân, dùng biến môi trường hoặc `.streamlit/secrets.toml`.
+
+```toml
+OPENAI_API_KEY = "thay-bang-khoa-OpenAI"
+# Hoặc bỏ dòng trên và dùng dòng dưới sau khi xoá dấu # đầu dòng
+# GEMINI_API_KEY = "thay-bang-khoa-Gemini"
+```
+
+Nếu có cả hai khoá, ứng dụng chọn OpenAI. Để đổi mô hình, đặt `OPENAI_MODEL`
+(mặc định `gpt-5.4-mini`) hoặc `GEMINI_MODEL` (mặc định `gemini-3.1-flash-lite`).
+Ứng dụng không tự chuyển nhà cung cấp khi gặp lỗi.
+
+**Với ứng dụng công khai**, nên cấu hình thêm mật khẩu riêng cho tab chat. Nếu bỏ qua,
+mọi người mở được ứng dụng đều có thể dùng hạn mức API của chủ ứng dụng.
+
+```toml
+AI_CHAT_PASSWORD = "thay-bang-mat-khau-rieng"
+AI_DAILY_LIMIT = 50
+```
+
+Bấm **Save** rồi tải lại trang. Không đưa khoá API hoặc mật khẩu vào Git, ảnh chụp hay nội
+dung chat. Nút **Khoá trợ lý** xoá toàn bộ hội thoại trong phiên và yêu cầu nhập lại mật khẩu.
+Mặc định mỗi tiến trình giới hạn 50 yêu cầu mỗi ngày theo giờ Việt Nam, tính cả lượt API lỗi.
+Bộ đếm nằm trong bộ nhớ và có thể đặt lại khi máy chủ khởi động lại. Nên kiểm tra hạn mức,
+chi phí và chính sách dữ liệu tại nhà cung cấp.
+
+- Chọn mã ở thanh bên, có thể chọn thêm một mã đã có giá trong kho để so sánh.
+  Ví dụ, chọn KLB và PCB rồi hỏi “So sánh ROE và giải thích vì sao phương pháp định giá khác nhau”.
+- Mở **Xem dữ liệu gửi kèm câu hỏi** để xem các số liệu. Mỗi lần bấm câu gợi ý hoặc gửi
+  câu hỏi, ứng dụng gửi phần này cùng câu hỏi và tối đa 4 lượt trao đổi gần nhất đến nhà cung cấp.
+  Không tự gửi sổ lệnh, số vốn cá nhân hoặc cấu hình DNSE. Trợ lý chỉ đọc và không đặt lệnh.
+- Mỗi mã hoặc cặp mã có hội thoại riêng. Ứng dụng giữ tối đa 12 lượt mỗi cuộc trò chuyện
+  trong phiên Streamlit. Dùng **Xoá hội thoại** để bắt đầu lại. Khi thiếu BCTC hoặc lịch sử giá,
+  kiểm tra kỳ số liệu trong báo cáo trước khi dùng câu trả lời của AI.
 
 ## 10. Kiểm tra toàn bộ trên dữ liệu thật
 
