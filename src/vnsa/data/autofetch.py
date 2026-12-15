@@ -9,7 +9,7 @@ Thứ tự cho mỗi mã (tham số ở mục [auto] trong settings):
    thì nguồn đã điều chỉnh lại lịch sử (cổ tức/chia tách), nên tải lại toàn bộ cho khớp.
 3. Chỉ số thị trường (VNINDEX, để tính beta): như bước 2.
 4. BCTC năm và BCTC quý (vnstock/VCI; bản miễn phí 4 quý gần nhất, dùng tính TTM): chưa có hoặc
-   tải lại theo mùa báo cáo (`bctc_due`: đã có kỳ mới nhất đáng lẽ đã công bố thì không gọi lại).
+   tải lại theo mùa báo cáo (`bctc_due`). Thử VNDIRECT khi nguồn chính lỗi và kho thiếu kỳ.
 5. Hồ sơ doanh nghiệp (số cổ phiếu lưu hành, sở hữu nước ngoài, free float, GTGD bình quân) và
    lịch sử cổ tức: cũ hơn `profile_max_age_days` thì tải lại.
 
@@ -35,6 +35,7 @@ from vnsa.data.providers import dnse
 from vnsa.data.store import Store
 
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+STATEMENT_FALLBACK = "BCTC VNDIRECT"
 
 
 @dataclass
@@ -107,6 +108,7 @@ class Updater:
         self.cfg = cfg or settings()["auto"]
         self.cafef = price_provider or CafeFProvider(pause=self.cfg["pause"], log=log)
         self.vn = vnstock_provider or VnstockProvider()
+        self.use_statement_fallback = vnstock_provider is None
         self.use_dnse_status = vnstock_provider is None and dnse.configured()
         self.now = now or (lambda: datetime.now(VN_TZ))
         self.index = settings()["valuation"]["index"]
@@ -140,7 +142,7 @@ class Updater:
                     f"{ex} {counts.get(ex, 0)}" for ex in market.EXCHANGES) + ")")
             except Exception as e:  # noqa: BLE001 - thiếu danh sách vẫn phân tích được
                 step = Step("niêm yết", "error", f"không tải được danh sách sàn/ngành ({e}); "
-                            "coi như sàn " + settings()["market"].get("default_exchange", "HOSE"))
+                            "ưu tiên thông tin sàn trong kho")
         self._listing_step = step
         return step
 
@@ -348,6 +350,17 @@ class Updater:
         first, last = df.iloc[0], df.iloc[-1]
         return Step("BCTC quý", "ok", f"Q{int(first['quarter'])}/{int(first['year'])} → "
                     f"Q{int(last['quarter'])}/{int(last['year'])} ({len(df)} quý)")
+
+    def _statements(self, store: Store, sym: str, refresh: bool) -> list[Step]:
+        steps = [self._fundamentals(store, sym, refresh), self._quarterly(store, sym, refresh)]
+        if self.use_statement_fallback and any(step.status == "error" for step in steps):
+            today = self.now().date()
+            if needs_statements(store, sym, today):
+                result = supplement_statements(sym, today)
+                if result.status == "ok":
+                    return [result]
+                steps.append(result)
+        return steps
 
     def _profile(self, store: Store, sym: str, refresh: bool) -> Step:
         prof = store.company(sym) or {}
@@ -604,13 +617,6 @@ class Updater:
         # lệnh khác vẫn đọc/ghi được kho trong khi đang tải)
         with Store.lazy(path("warehouse")) as store:
             rep.steps.append(self._listing(store, refresh))
-            prof = store.company(sym)
-            if prof is None and store.companies_loaded_at() is not None and sym != self.index:
-                rep.steps.append(Step("niêm yết", "error", f"{sym} không có trong danh sách cổ "
-                                      "phiếu HOSE/HNX/UPCoM; vẫn thử tải giá"))
-            elif prof:
-                rep.steps.append(Step("thông tin", "ok", " · ".join(
-                    str(x) for x in (prof["name"], prof["exchange"], prof["industry"]) if x)))
             rep.steps.append(self._stock_prices(store, sym, full or self._short(store, sym)))
             if sym != self.index:
                 if self._index_step is None:
@@ -619,8 +625,16 @@ class Updater:
                 rep.steps.append(self._index_step)
             rep.has_prices = store.last_price_date(sym) is not None
             if rep.has_prices and sym != self.index:
-                rep.steps.append(self._fundamentals(store, sym, refresh))
-                rep.steps.append(self._quarterly(store, sym, refresh))
+                rep.steps.extend(self._statements(store, sym, refresh))
+            # VNDIRECT có thể vừa bổ sung sàn và mô hình cho mã ngoài danh sách lưu sẵn.
+            prof = store.company(sym)
+            if prof is None and store.companies_loaded_at() is not None and sym != self.index:
+                rep.steps.insert(1, Step("niêm yết", "error",
+                                         f"{sym} không có trong danh sách cổ phiếu trong kho"))
+            elif prof:
+                info = " · ".join(str(prof[k]) for k in ("name", "exchange", "industry") if prof[k])
+                rep.steps.insert(1, Step("thông tin", "ok", info))
+            if rep.has_prices and sym != self.index:
                 rep.steps.append(self._profile(store, sym, refresh))
                 flow = self._flows(store, sym)
                 if flow is not None:
@@ -651,6 +665,43 @@ def expected_period(now: pd.Timestamp, quarterly: bool, cfg: dict) -> tuple[int,
         return (cut.year, q) if q > 0 else (cut.year - 1, 4)
     cut = now - pd.Timedelta(days=cfg.get("annual_lag_days", 100))
     return cut.year - 1, 0
+
+
+def needs_statements(store: Store, symbol: str, today: date) -> bool:
+    """Chỉ kiểm tra nguồn dự phòng khi thiếu kỳ đã đến hạn, kể cả mã chỉ có giá."""
+    from vnsa.data.providers.vndirect_financials import SYMBOL
+
+    if not SYMBOL.fullmatch(symbol):
+        return False
+    for quarterly in (False, True):
+        latest = store.latest_period(symbol, quarterly)
+        expected = expected_period(pd.Timestamp(today), quarterly, settings()["auto"])
+        if latest is None or latest < expected:
+            return True
+    return False
+
+
+def supplement_statements(symbol: str, today: date) -> Step:
+    """Tải ngoài khoá DuckDB. Chỉ thêm kỳ thiếu, không ghi đè số liệu từ nguồn khác."""
+    from vnsa import history
+    from vnsa.data.providers import vndirect_financials
+
+    try:
+        frames = vndirect_financials.fetch(symbol, today)
+        with Store(path("warehouse")) as store:
+            counts = history.merge_financials(store, frames, live_source="vndirect")
+            annual = store.latest_period(symbol)
+            quarter = store.latest_period(symbol, True)
+            missing = needs_statements(store, symbol, today)
+    except Exception as exc:  # noqa: BLE001 - không chặn phần giá và phân tích kỹ thuật
+        return Step(STATEMENT_FALLBACK, "error", f"Chưa bổ sung được BCTC cho {symbol} ({exc})")
+    parts = [f"năm {annual[0]}" if annual else "chưa có báo cáo năm",
+             f"Q{quarter[1]}/{quarter[0]}" if quarter else "chưa có báo cáo quý"]
+    detail = (f"Thêm {counts['fundamentals']} năm và {counts['fundamentals_q']} quý. "
+              f"Kỳ gần nhất trong kho: {', '.join(parts)}.")
+    if missing:
+        return Step(STATEMENT_FALLBACK, "error", detail + " Vẫn thiếu kỳ báo cáo dự kiến.")
+    return Step(STATEMENT_FALLBACK, "ok", detail)
 
 
 def bctc_due(latest: tuple[int, int] | None, loaded: pd.Timestamp | None, now: pd.Timestamp,

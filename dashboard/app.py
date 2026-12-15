@@ -4,7 +4,7 @@ Chạy:  streamlit run dashboard/app.py
 Cài:   pip install -e ".[dashboard]"
 
 Đọc kho DuckDB (data/warehouse.duckdb) qua vnsa.analysis — cùng con số với dòng lệnh.
-Ô "Mã bất kỳ" ở thanh bên tự tải giá (CafeF), BCTC và sàn/ngành (vnstock) cho mã chưa có hoặc đã cũ.
+Ô "Mã bất kỳ" ở thanh bên tự tải giá (CafeF), BCTC và sàn/ngành (vnstock, VNDIRECT) cho mã chưa có hoặc đã cũ.
 """
 
 from __future__ import annotations
@@ -57,6 +57,31 @@ def sync_statements():
         return error
     st.session_state.pop("archive_failure", None)
     return ""
+
+
+def sync_symbol_statements(symbol: str, submitted=None):
+    """Thử một lần cho mã đang xem, tránh gọi lại nguồn lỗi ở mỗi lần Streamlit vẽ lại."""
+    warehouse = path("warehouse")
+    today = datetime.now(autofetch.VN_TZ).date()
+    key = (str(warehouse), warehouse.stat().st_ino, symbol, today)
+    attempts = st.session_state.setdefault("statement_attempts", {})
+    if submitted is not None:
+        attempts[key] = (monotonic(), submitted)
+    with Store(warehouse) as store:
+        missing = autofetch.needs_statements(store, symbol, today)
+    previous, result = attempts.get(key, (None, None))
+    if missing and (previous is None or monotonic() - previous >= 300):
+        with st.spinner(f"Đang bổ sung BCTC của {symbol} từ VNDIRECT…"):
+            result = autofetch.supplement_statements(symbol, today)
+        attempts[key] = (monotonic(), result)
+    if result is not None:
+        if result.status == "ok":
+            st.caption(f"{result.what} · {result.detail}")
+        elif missing:
+            st.warning(f"{result.what} · {result.detail}")
+            st.button("Thử lại với VNDIRECT", key="retry_symbol_statements",
+                      on_click=attempts.pop, args=(key, None))
+    return result
 
 
 @st.cache_data(show_spinner=False, max_entries=64)
@@ -170,6 +195,7 @@ with st.sidebar:
     with st.form("auto_fetch", clear_on_submit=True):
         new = st.text_input("Mã bất kỳ (HOSE/HNX/UPCoM)", placeholder="VD: SHS, VCB, ACV")
         go = st.form_submit_button("Lấy dữ liệu & phân tích")
+    submitted_statements = None
     archive_error = ""
     if path("warehouse").exists() or (go and new.strip()):
         archive_error = sync_statements()
@@ -179,10 +205,12 @@ with st.sidebar:
                       on_click=st.session_state.pop, args=("archive_failure", None))
     if go and new.strip():
         sym = new.strip().upper()
-        with st.spinner(f"Đang tải {sym} từ CafeF và vnstock (lần đầu khoảng 10–30 giây)..."):
+        with st.spinner(f"Đang tải {sym} và kiểm tra các kỳ BCTC…"):
             rep = analysis.update(sym)
         st.session_state["update_log"] = (sym, rep.ok, [str(x).strip() for x in rep.steps])
         if rep.ok:
+            submitted_statements = next(
+                (x for x in rep.steps if x.what == autofetch.STATEMENT_FALLBACK), None)
             st.session_state["symbol"] = sym
             st.cache_data.clear()
     if "update_log" in st.session_state:
@@ -208,6 +236,7 @@ with st.sidebar:
     if st.session_state.get("symbol") not in available:
         st.session_state["symbol"] = watch[0] if watch else available[0]
     symbol = st.selectbox("Mã cổ phiếu", available, key="symbol")
+    statement_result = sync_symbol_statements(symbol, submitted_statements)
     prof = market.profile(symbol)
     st.caption(" · ".join(x for x in (prof["name"], prof["exchange"] if prof["known"] else None,
                                       prof["industry"]) if x))
@@ -347,8 +376,8 @@ with tab_ta:
         for n in plan.notes:
             st.caption(f"! {n}")
 
-missing_fin = (f"Kho chưa có BCTC năm của {symbol}. " +
-               (archive_error or "Bản lưu hiện tại trên GitHub cũng chưa có báo cáo năm cho mã này."))
+missing_fin = (f"Kho chưa có BCTC năm của {symbol}. Chưa thể tính điểm FA và định giá. " +
+               (statement_result.detail if statement_result else archive_error))
 
 with tab_fa:
     if data.fin.empty:
@@ -419,16 +448,16 @@ with tab_val:
         else:
             ri = fair.ri
             c = st.columns(4)
-            c[0].metric("Giá trị hợp lý (½ mô hình ROE + ½ P/B lịch sử)", fmt_num(fair.value),
-                        fmt_pct(fair.upside))
+            c[0].metric("Giá trị hợp lý", fmt_num(fair.value), fmt_pct(fair.upside))
             c[1].metric("Thu nhập thặng dư", fmt_num(ri.value_per_share))
             c[2].metric("P/B hợp lý theo ROE", fmt_num(ri.justified_pb, 2))
             c[3].metric("Chi phí vốn chủ k_e", fmt_pct(ri.cost_of_equity))
             st.write(f"B0 = {ri.book0:,.0f} đ/cp · ROE bình quân {fmt_pct(ri.roe0)} → dài hạn "
                      f"{fmt_pct(ri.roe_terminal)} · P/B lịch sử: trung vị "
                      f"{fmt_num(fair.pb_median, 2)}, mục tiêu {fmt_num(fair.pb_target, 2)}")
-            st.dataframe(pd.DataFrame([{"Phương pháp": METHOD_NAMES[k], "Giá trị/cp": v}
-                                       for k, v in fair.methods.items()]), hide_index=True,
+            st.dataframe(pd.DataFrame([{"Phương pháp": METHOD_NAMES[k], "Giá trị/cp": v,
+                                         "Trọng số thực dùng": f"{fair.weights.get(k, 0):.1%}"}
+                                        for k, v in fair.methods.items()]), hide_index=True,
                          column_config={"Giá trị/cp": st.column_config.NumberColumn(
                              format="localized")})
             for n in fair.notes:
@@ -455,7 +484,10 @@ with tab_val:
             for n in v.notes:
                 st.warning(n)
             fair = analysis.general_fair_value(data, v)
-            st.subheader("Giá trị hợp lý (bình quân có trọng số DCF, P/E lịch sử, P/B lịch sử)")
+            from vnsa.fa.fair_value import METHOD_NAMES
+
+            st.subheader("Giá trị hợp lý")
+            st.caption(" · ".join(f"{METHOD_NAMES[k]} {w:.1%}" for k, w in fair.weights.items()))
             c = st.columns(4)
             c[0].metric("Giá trị hợp lý", fmt_num(fair.value), fmt_pct(fair.upside))
             c[1].metric("DCF", fmt_num(fair.methods["dcf"]))
@@ -537,7 +569,11 @@ with tab_risk:
     try:
         r = analysis.risk(data.prices)
     except ValueError as e:
-        st.error(str(e))
+        if len(data.prices) <= 250:
+            st.info(f"{symbol} có {len(data.prices)} phiên giá. Mô hình GARCH cần ít nhất "
+                    "250 mức sinh lời liên tiếp nên chưa thể tính rủi ro theo mô hình này.")
+        else:
+            st.error(str(e))
     else:
         c = st.columns(4)
         c[0].metric("Biến động năm (GARCH)", fmt_pct(r.fit.current_vol_annual))
@@ -566,7 +602,7 @@ with tab_bt:
     try:
         results = analysis.backtests(analysis.load(symbol, need_fin=False), entry, exit_)
     except ValueError as e:
-        st.error(str(e))
+        st.info(f"{symbol} có {len(data.prices)} phiên giá, {e}.")
     else:
         hold = next(iter(results.values())).benchmark_stats
         st.dataframe(pd.DataFrame(

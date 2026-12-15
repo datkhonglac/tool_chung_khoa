@@ -1,7 +1,7 @@
 # VN Stock Analyzer
 
 Tool phân tích cổ phiếu Việt Nam cho cá nhân (đủ 10 ngày của lộ trình):
-tải giá (CafeF) và BCTC (vnstock) → kho DuckDB → chỉ số tài chính, định giá DCF, F-Score/Altman Z,
+tải giá (CafeF) và BCTC (vnstock, VNDIRECT) → kho DuckDB → chỉ số tài chính, định giá DCF, F-Score/Altman Z,
 chỉ báo kỹ thuật, kế hoạch giao dịch, GARCH/Monte Carlo/VaR → khuyến nghị theo quy tắc, backtest →
 dùng qua dòng lệnh, dashboard web hoặc hỏi Claude Desktop qua MCP server.
 
@@ -156,14 +156,22 @@ Kiểm tra lại bằng `python scripts/probe_v5.py FPT`.
 | Phần | Trạng thái |
 |---|---|
 | Giá ngày, VNINDEX (CafeF) | chạy bình thường |
-| BCTC, hồ sơ, sàn/ngành, cổ tức | dùng bản đã lưu (kho, nhánh `signals` qua `history import`); mã mới chưa có thì thiếu FA |
+| BCTC năm, quý | dùng kho và nhánh `signals`. Streamlit và `analyze` thử VNDIRECT cho các kỳ còn thiếu |
+| Hồ sơ, sàn/ngành, cổ tức | dùng bản lưu. Khi tải BCTC dự phòng, VNDIRECT bổ sung tên, sàn và loại doanh nghiệp |
 | Trạng thái giao dịch theo mã khi phân tích và sàng lọc | đọc từ DNSE LightSpeed khi có khóa |
 | Bảng giá trong phiên (`monitor`), tin tức | tạm ngừng (`monitor` in "Bỏ qua") |
 
 Không cần cài vnstock nữa (workflow đã bỏ bước cài). Danh sách niêm yết (sàn, ngành, số cp) giờ được
 lưu vào nhánh `signals` (`history/companies.csv`); máy mới chạy `python -m vnsa.cli history import --git
-origin/signals` là có đủ mã cho lệnh `screen`. Khi có khoá API của một công ty chứng khoán, tool
-sẽ nối thêm nguồn đó.
+origin/signals` để khôi phục các mã đã lưu cho lệnh `screen`.
+
+**Mã ngoài bản lưu.** Chọn mã trên Streamlit hoặc nhập mã và bấm **Lấy dữ liệu & phân tích**.
+Khi thiếu kỳ đã đến hạn, ứng dụng tra `financial_statements` và `stocks` của VNDIRECT cho riêng mã
+đang xem. Nguồn này hỗ trợ doanh nghiệp thường và ngân hàng có niên độ trùng năm dương lịch.
+Ứng dụng kiểm tra mã, sàn, loại báo cáo và cân đối tài sản với nguồn vốn trước khi thêm kỳ thiếu.
+Số liệu có sẵn được giữ nguyên. Nếu nguồn tạm thời gián đoạn, bấm **Thử lại với VNDIRECT** ở
+thanh bên. Mục **Tài chính** hiển thị kỳ gần nhất. Lịch sử giá ngắn vẫn có thể hạn chế GARCH
+và backtest dù đã có BCTC.
 
 ## Nâng cấp v4.0 (10/2026) — mô hình định lượng nâng cao
 
@@ -229,9 +237,9 @@ Với mỗi mã, tool tự kiểm tra kho và chỉ tải phần còn thiếu (t
 - **Giá**: lần đầu tải 5 năm từ CafeF; lần sau chỉ tải phiên mới. Mã CafeF không có dữ liệu
   (đã gặp với SHS, ACV trên HNX/UPCoM) thì tự lấy từ vnstock/VCI và lần sau dùng lại nguồn đó. Nếu CafeF đã điều chỉnh lại giá cũ
   (cổ tức, chia tách) thì tự tải lại toàn bộ cho khớp. Trước 15h chưa tính phiên hôm nay.
-- **BCTC năm và BCTC quý** (vnstock/VCI; bản miễn phí 4 quý gần nhất), tải lại sau 30 ngày. Từ 4 quý
-  tool tính **TTM** (12 tháng gần nhất): P/E, P/B, ROE và giá trị hợp lý dùng TTM thay cho năm tài
-  chính đã cũ. Lỗi BCTC không chặn phần kỹ thuật.
+- **BCTC năm và BCTC quý** được kiểm tra theo mùa báo cáo. Khi có 4 quý liên tiếp mới hơn kỳ
+  năm, tool tính **TTM** (12 tháng gần nhất) cho P/E, P/B, ROE và giá trị hợp lý.
+  Lỗi BCTC không chặn phần kỹ thuật.
 - **Hồ sơ doanh nghiệp và cổ tức** (tải lại sau 7 ngày): số cổ phiếu lưu hành hiện tại (đã tính cổ
   phiếu thưởng mới, trừ cổ phiếu quỹ), sở hữu nước ngoài / room, GTGD bình quân, lịch sử cổ tức.
 - Giá lưu cả **giá chưa điều chỉnh** (giá khớp thật) để P/E, P/B lịch sử tính theo vốn hoá thật

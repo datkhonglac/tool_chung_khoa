@@ -293,3 +293,40 @@ def test_statements_restore_retries_and_refreshes_report(warehouse, monkeypatch)
     assert any("BCTC năm gần nhất" in item.value for item in at.caption)
     assert any(item.label == "Thu nhập thặng dư" for item in at.metric)
     assert not any("chưa có BCTC năm" in item.value for item in at.info)
+
+
+def test_select_stock_outside_archive_retries_only_on_request(warehouse, monkeypatch):
+    import pandas as pd
+    from conftest import _fundamentals
+
+    from vnsa.data import autofetch
+    from vnsa.data.providers import vndirect_financials
+    from vnsa.data.store import Store
+
+    with Store(warehouse) as store:
+        store.write_prices(store.prices("DEMO_B").assign(symbol="KLB"), "test")
+    calls = []
+
+    def fetch(symbol, today):
+        calls.append(symbol)
+        if len(calls) == 1:
+            raise TimeoutError("quá thời gian")
+        fin = _fundamentals(symbol)
+        return {"companies": pd.DataFrame([{"symbol": symbol, "exchange": "HOSE",
+                                            "industry": "Ngân hàng", "model": "bank"}]),
+                "fundamentals": fin, "fundamentals_q": fin.tail(1).assign(year=2026, quarter=3)}
+
+    monkeypatch.setattr(vndirect_financials, "fetch", fetch)
+    monkeypatch.setattr(autofetch, "expected_period",
+                        lambda now, quarterly, cfg: (2026, 3) if quarterly else (2025, 0))
+    at = AppTest.from_file(APP, default_timeout=120).run()
+    at.selectbox(key="symbol").select("KLB").run()
+    assert any("quá thời gian" in message.value for message in at.info)
+    at.run()
+    assert calls == ["KLB"]
+    at.button(key="retry_symbol_statements").click().run()
+    assert not at.exception and calls == ["KLB", "KLB"]
+    assert any("Q3/2026" in item.value for item in at.caption)
+    assert any(item.label == "Thu nhập thặng dư" for item in at.metric)
+    assert not any("chưa có BCTC năm" in item.value for item in at.info)
+    assert not any(item.key == "retry_symbol_statements" for item in at.button)

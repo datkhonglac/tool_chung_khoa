@@ -86,6 +86,7 @@ class Card:
     regime: str = ""
     fundamentals: list[str] = field(default_factory=list)
     red_flags: list[str] = field(default_factory=list)
+    flags_checked: bool = False
     technical: list[str] = field(default_factory=list)
     forecast: list[str] = field(default_factory=list)
     plan: list[str] = field(default_factory=list)
@@ -488,7 +489,8 @@ def build_card(a) -> Card:
         fa=x.fa_score, ta=x.ta_score, quant=x.quant_score, total=rec.score,
         timing=rec.timing, expected_return=rec.expected_return,
         dividend_yield=x.dividend_yield, regime=x.regime,
-        fundamentals=fundamentals, red_flags=flags, technical=technical, forecast=forecast,
+        fundamentals=fundamentals, red_flags=flags, flags_checked=not d.fin.empty,
+        technical=technical, forecast=forecast,
         plan=plan_lines, notes=notes, consensus=cons_line,
         macro=macro_lines(getattr(a, "macro", None)), warnings=warnings, hmm=_hmm_line(d.index))
 
@@ -548,7 +550,8 @@ def format_card(c: Card) -> str:
         "",
         "CƠ BẢN",
         *[f"  {s}" for s in c.fundamentals],
-        "  " + ("Không có cờ đỏ" if not c.red_flags else "Cờ đỏ: " + "; ".join(c.red_flags)),
+        "  " + ("Cờ đỏ: " + "; ".join(c.red_flags) if c.red_flags else
+                "Không có cờ đỏ" if c.flags_checked else "Chưa đủ BCTC để đánh giá cờ đỏ"),
         *[f"  ⚠ {w}" for w in c.warnings],
         "",
         "KỸ THUẬT",

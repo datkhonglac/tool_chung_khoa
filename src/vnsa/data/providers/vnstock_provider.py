@@ -8,7 +8,7 @@ gọi báo "Bản vnstock ... đã bị tắt"), gói cũ và vnai bị gỡ kh�
 https://vnstocks.com/api/packages) KHÔNG còn nguồn VCI miễn phí: chỉ có binance, dnse, fhsc, fmp, ssi,
 tcbs — mỗi nguồn cần tài khoản/khoá API riêng tại công ty chứng khoán. Vì vậy module này báo
 `SourceUnavailable` (không cài vnstock, hoặc cài thế hệ 6) và tool chạy tiếp bằng giá CafeF + BCTC đã
-lưu (kho, nhánh signals) cho tới khi nối nguồn có khoá.
+lưu (kho, nhánh signals). Khi thiếu kỳ, autofetch thử bổ sung BCTC từ VNDIRECT.
 
 Bản miễn phí (Cộng đồng) chỉ trả 4 kỳ gần nhất. Đã kiểm tra: nguồn KBS gắn nhãn năm bị đảo
 ngược (cột "2025" chứa số năm 2022), nên dùng VCI.
@@ -344,8 +344,7 @@ def _call(fn: Callable, *args, **kwargs):
 # định của giao diện mới là "kbs" — BCTC KBS bị ĐẢO nhãn năm (2025 ↔ 2022) nên luôn truyền
 # source="vci". Mỗi hàm dưới đây gọi giao diện mới trước, lỗi thì dùng lớp cũ (để bản cài cũ vẫn chạy).
 SOURCE = "vci"
-INSTALL_HINT = ("vnstock: nguồn VCI miễn phí đã ngừng từ 11/11/2026 (thế hệ 4–5 bị tắt) — tạm thời "
-                "không tải được BCTC/hồ sơ/bảng giá; giá ngày vẫn lấy từ CafeF")
+INSTALL_HINT = "vnstock: nguồn VCI miễn phí đã ngừng từ 11/11/2026 (thế hệ 4–5 bị tắt)"
 GEN6_HINT = ("vnstock thế hệ 6 không còn nguồn VCI miễn phí (chỉ ssi, dnse, tcbs, fhsc, fmp — cần "
              "khoá API của công ty chứng khoán); tool chưa nối nguồn này — giá ngày vẫn lấy từ CafeF")
 

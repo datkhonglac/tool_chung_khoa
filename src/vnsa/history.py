@@ -94,10 +94,11 @@ def _missing(df: pd.DataFrame, have: pd.DataFrame, keys: list[str]) -> pd.DataFr
     return df[mask]
 
 
-def _restore_financials(store, frames: dict) -> dict[str, int]:
+def merge_financials(store, frames: dict, *, live_source: str | None = None) -> dict[str, int]:
     """Bổ sung các kỳ thiếu và thông tin doanh nghiệp trong cùng một giao dịch."""
     from vnsa.data.store import COMPANY_COLUMNS, FIELDS
 
+    stamp = "current_timestamp" if live_source else "TIMESTAMP '2000-01-01'"
     counts = dict.fromkeys(("fundamentals", "fundamentals_q", "companies"), 0)
     con = store.con
     con.execute("BEGIN")
@@ -109,12 +110,12 @@ def _restore_financials(store, frames: dict) -> dict[str, int]:
                 continue
             cols = [*keys, *FIELDS, "source"]
             incoming = df.drop_duplicates(keys).reindex(columns=cols).copy()
-            incoming["source"] = incoming["source"].astype("string").fillna("lịch sử")
+            incoming["source"] = live_source or incoming["source"].astype("string").fillna("lịch sử")
             names = ", ".join(cols)
             con.register("archive_rows", incoming)
             added = con.execute(
                 f"INSERT INTO {table} ({names}, loaded_at) "
-                f"SELECT {names}, TIMESTAMP '2000-01-01' FROM archive_rows "
+                f"SELECT {names}, {stamp} FROM archive_rows "
                 "ON CONFLICT DO NOTHING RETURNING symbol").fetchall()
             counts[table] = len(added)
 
@@ -136,10 +137,14 @@ def _restore_financials(store, frames: dict) -> dict[str, int]:
             updates.append(f"model = CASE WHEN {provisional} THEN excluded.model "
                            "ELSE coalesce(companies.model, excluded.model) END")
             names = ", ".join(cols)
+            # Bổ sung một mã không phải một lần làm mới toàn bộ danh sách niêm yết.
+            listed_at = "NULL" if live_source else "current_timestamp"
             changed = con.execute(
-                f"INSERT INTO companies ({names}, source) SELECT {names}, 'lịch sử' "
+                f"INSERT INTO companies ({names}, source, loaded_at) "
+                f"SELECT {names}, ?, {listed_at} "
                 f"FROM archive_companies ON CONFLICT (symbol) DO UPDATE SET {', '.join(updates)} "
-                f"WHERE {' OR '.join([*missing, provisional])} RETURNING symbol").fetchall()
+                f"WHERE {' OR '.join([*missing, provisional])} RETURNING symbol",
+                [live_source or "lịch sử"]).fetchall()
             counts["companies"] = len(changed)
         con.execute("COMMIT")
     except Exception:
@@ -167,7 +172,7 @@ def restore_financial_archive(warehouse: str | Path) -> dict[str, int]:
             raise ValueError(f"Bản lưu {FILES[table]} trống hoặc thiếu cột.")
         frames[table] = frame
     with Store(warehouse) as store:
-        return _restore_financials(store, frames)
+        return merge_financials(store, frames)
 
 
 def import_history(src: str | Path | None = None, git_ref: str | None = None) -> dict[str, int]:
@@ -189,7 +194,7 @@ def import_history(src: str | Path | None = None, git_ref: str | None = None) ->
             sig = frames["signals"].assign(as_of=lambda x: pd.to_datetime(x["as_of"]))
             have = store.signals().assign(as_of=lambda x: pd.to_datetime(x["as_of"]))
             counts["signals"] = store.write_signals(_missing(sig, have, ["as_of", "symbol"]))
-        counts.update(_restore_financials(store, frames))
+        counts.update(merge_financials(store, frames))
         # lượt sàng lọc: nạp nguyên lượt (ngày) kho chưa có, hoặc thay lượt cùng ngày nhưng chạy
         # nông hơn (vd. máy chỉ chạy --stage liquidity, GitHub chạy đủ 4 tầng cùng phiên)
         depth = store.screen_depth()

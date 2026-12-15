@@ -51,6 +51,7 @@ def test_report_card_from_warehouse(warehouse):
         assert method in text
     no_fin = format_card(analysis.report_card("DEMO_C"))               # chưa có BCTC
     assert "Chưa có BCTC" in no_fin and "DỰ BÁO 20 PHIÊN" in no_fin
+    assert "Chưa đủ BCTC để đánh giá cờ đỏ" in no_fin and "Không có cờ đỏ" not in no_fin
 
 
 def test_confidence_needs_independent_method_and_consensus(warehouse):
