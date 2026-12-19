@@ -1,7 +1,7 @@
-CHẤM LẠI SÀNG LỌC — 12 lượt đã lưu (lãi/lỗ đã gồm cổ tức, bình quân theo lượt)
+CHẤM LẠI SÀNG LỌC — 13 lượt đã lưu (lãi/lỗ đã gồm cổ tức, bình quân theo lượt)
      Kỳ  Tầng              Lượt   Mẫu   Lãi/lỗ  Vượt VNINDEX  Lượt thắng rổ
-     20  Được chọn            5    78    −6,7%         −5,6%             0%
-     20  Nhóm dẫn đầu         5   167    −7,1%         −6,0%             0%
-     20  Qua thanh khoản      5   919    −3,6%         −2,5%              —
+     20  Được chọn            6    93    −6,0%         −4,7%            17%
+     20  Nhóm dẫn đầu         6   216    −6,5%         −5,1%            17%
+     20  Qua thanh khoản      6 1.059    −3,6%         −2,2%              —
   Lượt thắng rổ = tỷ lệ lượt mà nhóm này lãi hơn bình quân mọi mã qua thanh khoản.
   Dưới 10 lượt: chỉ để tham khảo, chưa đủ để kết luận bộ lọc có ích.
