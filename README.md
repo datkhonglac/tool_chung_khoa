@@ -1,6 +1,6 @@
-# Danh mục mô phỏng · 2026-12-21
+# Danh mục mô phỏng · 2026-12-22
 
-Vốn ban đầu mỗi danh mục 100.000.000đ. VN-Index từ đầu -2.12%.
+Vốn ban đầu mỗi danh mục 100.000.000đ. VN-Index từ đầu -2.06%.
 
 | Danh mục | NAV | Lãi/lỗ ròng | Sụt vốn tối đa | Tiền khả dụng |
 |---|---:|---:|---:|---:|
