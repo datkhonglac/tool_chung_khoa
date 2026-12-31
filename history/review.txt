@@ -1,25 +1,25 @@
-Đã lưu 563 khuyến nghị (bảng signals, bản sao signals.csv).
+Đã lưu 575 khuyến nghị (bảng signals, bản sao signals.csv).
 
   Kỳ KN         Mẫu  Lãi/lỗ TB  Vượt VNI  Thắng  Chạm MT trước  Khớp vùng  Lãi từ vùng
    5 BÁN          7      -5.1%     -4.6%     0%           100%         0%            —
    5 KHẢ QUAN    21      -0.9%     -1.0%    33%            50%        43%        -1.6%
-   5 KÉM KHẢ QUAN   41      -2.5%     -1.8%    22%            95%         2%       -21.6%
-   5 MUA        340      -1.7%     -0.9%    31%            27%        87%        -1.7%
-   5 NẮM GIỮ     94      -5.0%     -4.9%    39%            69%        28%       -11.2%
+   5 KÉM KHẢ QUAN   42      -2.5%     -1.7%    21%            96%         2%       -21.6%
+   5 MUA        350      -1.7%     -0.9%    31%            27%        87%        -1.6%
+   5 NẮM GIỮ     95      -5.0%     -4.8%    39%            69%        27%       -11.2%
   20 BÁN          7     -11.3%     -7.3%     0%           100%         0%            —
-  20 KHẢ QUAN    16      -7.5%     -5.0%     0%            50%        69%        -5.8%
-  20 KÉM KHẢ QUAN   24      -5.7%     -2.5%    21%            95%         4%       -27.2%
-  20 MUA        196      -5.9%     -3.1%    17%            28%        96%        -5.7%
-  20 NẮM GIỮ     81     -10.9%     -8.7%    14%            52%        59%        -9.0%
+  20 KHẢ QUAN    17      -7.5%     -4.9%     0%            46%        71%        -6.0%
+  20 KÉM KHẢ QUAN   25      -5.9%     -2.5%    20%            95%         4%       -27.2%
+  20 MUA        205      -6.0%     -3.0%    17%            28%        96%        -5.7%
+  20 NẮM GIỮ     82     -10.8%     -8.5%    13%            52%        59%        -9.0%
 
 MUA/KHẢ QUAN tốt khi 'Vượt VNI' dương, KÉM KHẢ QUAN/BÁN tốt khi âm. Dưới ~30 mẫu chỉ để tham khảo.
 
 Theo vĩ mô ngành lúc khuyến nghị:
   Kỳ Vĩ mô           Mẫu  Vượt VNI  Thắng
-   5 Thuận lợi       100     -1.1%    32%
-   5 Trung tính      318     -2.3%    33%
-   5 chưa có điểm     85     -0.5%    27%
-  20 Thuận lợi        59     -1.1%    22%
-  20 Trung tính      233     -5.7%    14%
-  20 chưa có điểm     32     -3.3%     9%
+   5 Thuận lợi       104     -1.1%    32%
+   5 Trung tính      322     -2.3%    33%
+   5 chưa có điểm     89     -0.5%    28%
+  20 Thuận lợi        61     -1.0%    21%
+  20 Trung tính      240     -5.7%    14%
+  20 chưa có điểm     35     -2.8%    11%
 Vĩ mô có ích khi nhóm Thuận lợi vượt VNI cao hơn rõ nhóm Bất lợi (đủ mẫu, nhiều kỳ).
